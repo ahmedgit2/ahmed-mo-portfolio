@@ -105,6 +105,26 @@
     "bff": {
       "desc": "The mobile client never calls services directly — a Mobile BFF sits in front of them, shaping each response to what the screen actually needs and cutting round trips. Below: five separate service calls collapsed into one BFF response, plus how it signals a mandatory update.",
       "note": "// The BFF also owns versioning — an outdated client gets a minSupportedVersion flag before it gets any data."
+    },
+    "architecture": {
+      "desc": "In my current role the RN layer runs inside native iOS and Android host apps, and I co-own that boundary: a versioned binary, a typed bridge contract for host actions, and domain state instead of one RootContext. Trigger a host action below.",
+      "note": "// Only the contract crosses the boundary — RN never reaches into host internals, and the host never reaches into RN state."
+    },
+    "auth": {
+      "desc": "Authentication at Index Group used OAuth2 and OIDC with secure token handling. Authorization Code with PKCE is the flow mobile apps should use: no client secret in the app, and a stolen code is useless without the verifier. Run the flow below.",
+      "note": "// The refresh token goes to the Keychain/Keystore only — the access token stays in memory."
+    },
+    "rails": {
+      "desc": "Ruby on Rails is part of my backend toolkit next to Node.js — no shipped production Rails app yet, so this is how I'd build a mobile-facing endpoint: conventions for routing and params, ActiveRecord queries without N+1, and a serializer shaped for the screen.",
+      "note": "// includes(:assignee) turns 1 + N queries into 2 — the difference between a fast list screen and a slow one."
+    },
+    "accounting": {
+      "desc": "From the financial accounting system and gold-shop ERP I built in C# and SQL Server: every transaction is a balanced double-entry journal and money is exact integer minor units, never floats. Post an invoice below.",
+      "note": "// The debits-equal-credits invariant lives in the database and the code — a bug can't silently unbalance the books."
+    },
+    "whitelabel": {
+      "desc": "Several of the Index apps shared one app structure, configured per brand — colors, logo, API base URL and feature flags come from a brand config, not from forked code. Pick a brand below.",
+      "note": "// A new brand is a config file and store assets — not a new codebase."
     }
   },
   "demoUI": {
@@ -308,14 +328,58 @@
       "step3": "Response header: X-Min-Supported-Version: 4.2.0",
       "step4": "Client build 4.1.0 is below minimum → force-update",
       "step5": "✓ One round trip, already shaped for this screen"
+    },
+    "architecture": {
+      "runButton": "Open ticket from RN",
+      "placeholder": "Trigger a host action to trace the bridge contract →",
+      "step1": "RN: hostActions.openTicket({ id: 'ITEM-4821' })",
+      "step2": "Contract check: action registered, payload matches schema v3",
+      "step3": "Native host (Swift/Kotlin): TicketRouter.open('ITEM-4821')",
+      "step4": "Host returns { ok: true } — RN domain state untouched",
+      "step5": "✓ Only the contract crossed the boundary"
+    },
+    "auth": {
+      "runButton": "Sign in (PKCE)",
+      "placeholder": "Run the sign-in flow to trace the PKCE exchange →",
+      "step1": "App: generate code_verifier, derive code_challenge (S256)",
+      "step2": "Open the system browser: /authorize?response_type=code&code_challenge=…",
+      "step3": "User signs in at the identity provider, redirect to the app with ?code=…",
+      "step4": "POST /token with code + code_verifier → access, refresh, id_token",
+      "step5": "✓ Refresh token stored in Keychain, access token kept in memory"
+    },
+    "rails": {
+      "runButton": "GET /api/v1/tickets",
+      "placeholder": "Send the request to trace the Rails request cycle →",
+      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
+      "step2": "before_action: authenticate! verifies the bearer token",
+      "step3": "Strong params: page, per_page, status filtered and validated",
+      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 queries, no N+1",
+      "step5": "✓ 200 OK — serializer returns only the fields the screen renders"
+    },
+    "accounting": {
+      "runButton": "Post invoice #1042",
+      "placeholder": "Post the invoice to see the journal entry balance →",
+      "step1": "Invoice #1042: 1,000.00 + 14% VAT = 1,140.00 (stored as 114000 minor units)",
+      "step2": "Debit Accounts Receivable 1,140.00",
+      "step3": "Credit Sales Revenue 1,000.00",
+      "step4": "Credit VAT Payable 140.00",
+      "step5": "✓ Debits 1,140.00 = Credits 1,140.00 — journal entry balanced"
+    },
+    "whitelabel": {
+      "placeholder": "Pick a brand to trace the build configuration →",
+      "step1": "Select build flavor: {{brand}}",
+      "step2": "Load brand config — colors, logo, API base URL, feature flags",
+      "step3": "Inject theme tokens and feature flags at the app root",
+      "step4": "Same screens, same components, brand-specific look",
+      "step5": "✓ One codebase, one more store listing"
     }
   },
   "hero": {
-    "eyebrow": "Senior Software Engineer · React Native Core · 10th of Ramadan, Egypt",
+    "eyebrow": "Senior Software Engineer · Mobile Architecture · React Native Core · 10th of Ramadan, Egypt",
     "h1Line1": "I build the layer where",
     "h1Pre": "JavaScript meets ",
     "h1Accent": "native",
-    "tagline": "Senior Software Engineer with <0>6 years</0> of software engineering experience, including <0>5 years</0> building production React Native applications across enterprise SaaS (construction), e-commerce, and logistics. Beyond core React Native, I bring hands-on expertise in <0>native iOS and Android integration</0> — Swift/Kotlin, custom native modules, versioned native binaries, and embedded RN host architectures. I specialize in performance optimization, <0>New Architecture</0> adoption, and codebase standardization, including architecting modular container patterns adopted across enterprise applications. Focused on delivering high-impact, test-backed mobile solutions, with long-term aspirations of growing into a <0>Team Lead</0> role.",
+    "tagline": "Senior Software Engineer with <0>7+ years</0> of experience, including <0>5+ years</0> building production React Native applications across enterprise SaaS (construction), e-commerce and logistics. My work increasingly sits at the <0>architecture level</0>: module boundaries between React Native and native host apps, native bridge contracts, state and data architecture, offline-first sync, performance, security and release pipelines. Beyond core React Native, I bring hands-on expertise in <0>native iOS and Android integration</0> — Swift/Kotlin, custom native modules, versioned native binaries and embedded RN host architectures — plus backend work in Node.js behind mobile apps, with Ruby on Rails and SQL in my toolkit. My Management Information Systems background and accounting mindset shape how I turn business problems into structured, maintainable solutions. I specialize in performance optimization, <0>New Architecture</0> adoption and codebase standardization, and I'm looking to grow into a <0>Mobile Architect</0> and Team Lead role.",
     "ctaPrimary": "See it in action",
     "ctaSecondary": "Get in touch",
     "stackLabel": "Where I work",
@@ -364,6 +428,16 @@
         "name": "AI Pair Programming",
         "detail": "Claude Code woven into the daily workflow — scaffolding, refactors, test generation — sped up feature delivery ~25-30% across sprint cycles",
         "tag": "Claude Code · Cursor AI · GitHub Copilot"
+      },
+      {
+        "name": "Module boundary & bridge contracts",
+        "detail": "A versioned binary boundary with native host apps and a typed bridge contract for host actions — only the contract crosses between RN and native",
+        "tag": "module boundary · bridge contract · host app"
+      },
+      {
+        "name": "Backend-for-Frontend API layer",
+        "detail": "App-facing Node.js endpoints behind the mobile apps — OAuth2/OIDC auth, SQL, responses shaped per screen",
+        "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
     ]
   },
@@ -377,7 +451,8 @@
       "geetClient": "Consumer delivery app for stores, packages, and on-demand courier requests.",
       "geetProvider": "Provider-side app for managing delivery offers, routing, and order handoff.",
       "flow": "Inventory management app built to improve day-to-day operational efficiency.",
-      "sanabel": "Connects users with community charitable initiatives in need of support."
+      "sanabel": "Connects users with community charitable initiatives in need of support.",
+      "dahab": "Optimization of the financial ERP of a multi-branch gold shop in Saudi Arabia — C#, DevExpress, WinForms and Microsoft SQL Server."
     }
   },
   "demos": {
@@ -406,18 +481,24 @@
       "nodeapi": "Node.js API",
       "reactweb": "React & Next.js",
       "security": "Security & Crypto",
-      "bff": "Mobile BFF"
+      "bff": "Mobile BFF",
+      "architecture": "Mobile Architecture",
+      "auth": "OAuth2 & OIDC",
+      "rails": "Ruby on Rails",
+      "accounting": "Accounting Mindset",
+      "whitelabel": "Multi-Brand Apps"
     }
   },
   "experience": {
     "heading": "Experience",
-    "subheading": "Six years across mobile, e-commerce, logistics, and enterprise desktop systems.",
+    "subheading": "Seven-plus years across mobile, web, backend, e-commerce, logistics, and enterprise desktop systems.",
     "jobs": [
       {
         "role": "Senior React Native Engineer — PlanRadar",
         "period": "Sept 2024 — Present",
         "meta": "Remote (Vienna, Austria) · Construction & real-estate SaaS",
         "bullets": [
+          "Co-own architecture decisions for the React Native layer: the module boundary with native host apps (a versioned XCFramework and AAR package, so native teams need no Node or Yarn), the native bridge contract for host actions, domain state boundaries (RootContext split into domain contexts), and a reusable container pattern now used for modals and navigation.",
           "Co-architected React Native's packaging as a versioned native binary (XCFramework + AAR), removing the Node/Yarn toolchain requirement for native teams.",
           "Led platform migration to React Native 0.85, enabling Hermes and the New Architecture (TurboModules/Fabric).",
           "Established a layered container pattern — screens → HOCs → hooks/helpers — adopted as the standard across modals and navigation, with Animated API driving transitions.",
@@ -430,35 +511,54 @@
         ]
       },
       {
-        "role": "React Native Developer — Index Group",
-        "period": "Nov 2021 — Aug 2024",
+        "role": "Software Engineer (React Native and Web) — Index Group",
+        "period": "Aug 2021 — Aug 2024",
         "meta": "On-site (Ismailia, Egypt) · E-commerce & logistics",
         "bullets": [
           "Cut API response times by 40% under heavy data loads through fetching-strategy optimization.",
           "Designed a modular folder structure that reduced code maintenance time by 30%.",
           "Integrated push notifications, deep linking, Universal Links, and chat functionality across production apps, using React Query, Redux Toolkit, and React Navigation for data and state, Reanimated for animation, and CodePush for OTA delivery.",
-          "Partnered with product and design teams to translate Figma designs into technical specs, flagging implementation constraints during sprint planning."
+          "Partnered with product and design teams to translate Figma designs into technical specs, flagging implementation constraints during sprint planning.",
+          "Built web features in React and Next.js with TypeScript: reusable components and hooks, state and data fetching with React Query and Redux Toolkit, responsive layouts and REST API integration, reviewed through Git pull requests with the team.",
+          "Fixed bugs and added app-facing endpoints in the Node.js backend behind the mobile apps (a backend-for-frontend style API layer), mostly where SQL queries were involved.",
+          "Implemented authentication and authorization with OAuth2 and OIDC, including secure token handling and authenticated API requests.",
+          "Worked on multi-brand and white-label apps: the same app structure was reused and configured per brand across several of the Index apps.",
+          "Shipped JavaScript updates over the air with CodePush and released through the stores in Agile sprints."
         ]
       },
       {
         "role": "Windows Application Developer — Micro Arabs",
-        "period": "Aug 2020 — Nov 2021",
+        "period": "Aug 2019 — Nov 2021",
         "meta": "Remote (Iraq) · Enterprise desktop systems",
         "bullets": [
           "Built enterprise desktop applications with C#, WinForms, and DevExpress.",
           "Optimized SQL Server queries and integrated real-time communication via RestSharp and Twilio.",
           "Designed a financial accounting system, translating client business needs into a solution addressing core operational problems.",
-          "Analyzed business workflows and designed ERP modules for point-of-sale, inventory control, and warehouse management across multiple branches."
+          "Analyzed business workflows and designed ERP modules for point-of-sale, inventory control, and warehouse management across multiple branches.",
+          "Gathered requirements from clients and stakeholders, documented them as system specifications and workflows, and structured the SQL Server database design behind each module before development.",
+          "Built testing procedures for faster debugging, with an emphasis on improving user interface rendering speed."
         ]
       }
-    ]
+    ],
+    "education": {
+      "heading": "Education",
+      "degree": "Bachelor of Science in Management Information Systems (MIS)",
+      "school": "Future Academy, Higher Future Institute for Specialized Technological Studies — Cairo, Egypt"
+    }
   },
   "skills": {
     "heading": "Skills",
     "subheading": "What I reach for day to day.",
     "groups": [
       {
+        "title": "Mobile Architecture",
+        "desc": "My work increasingly sits at the architecture level — module boundaries between React Native and native host apps, native bridge contracts, state and data architecture, offline-first sync, performance, security and release pipelines. Goal: Mobile Architect."
+      },
+      {
         "title": "Core Framework & Languages"
+      },
+      {
+        "title": "Web & Front-End"
       },
       {
         "title": "New Architecture & Native"
@@ -477,6 +577,10 @@
       },
       {
         "title": "Data & Real-Time"
+      },
+      {
+        "title": "Backend & Databases",
+        "desc": "Backend-for-frontend style Node.js endpoints and SQL fixes behind the Index mobile apps; Ruby on Rails, SQL Server and C# round out the toolkit."
       },
       {
         "title": "Storage & Security"
@@ -504,6 +608,10 @@
         "desc": "MIS background shapes how I approach engineering — requirements gathering, business process mapping, and translating business needs into technical specs, as demonstrated in ERP and financial-system design at Micro Arabs."
       },
       {
+        "title": "Financial & Accounting Systems",
+        "desc": "An accounting mindset from building financial accounting and ERP systems (Micro Arabs, Dahab): balanced ledgers, exact money arithmetic, and translating client business needs into solutions that address core operational problems."
+      },
+      {
         "title": "Technical Background",
         "desc": "Prior enterprise desktop software experience at Micro Arabs, before moving into mobile — corporate line-of-business applications built on C# and WinForms."
       },
@@ -519,7 +627,7 @@
   },
   "contact": {
     "heading": "Let's build something.",
-    "subheading": "Open to senior React Native roles — remote, 10th of Ramadan-based, or open to relocate.",
+    "subheading": "Open to senior software engineering roles — mobile (React Native), web, backend, mobile architecture and team lead — remote, 10th of Ramadan-based, or open to relocate.",
     "resumeLabel": "My Resume ↗",
     "footnote": "Designed & built by me — React, TypeScript, plain CSS, deployed on Vercel. No template.",
     "formHeading": "Send a message",

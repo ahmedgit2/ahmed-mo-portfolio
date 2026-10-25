@@ -7,6 +7,7 @@ export default function Experience() {
   const { t } = useTranslation();
   const { ref, visible } = useReveal<HTMLDivElement>();
   const jobs = t('experience.jobs', { returnObjects: true }) as Job[];
+  const edu = t('experience.education', { returnObjects: true }) as { heading: string; degree: string; school: string };
 
   return (
     <section id="experience">
@@ -27,6 +28,13 @@ export default function Experience() {
             </ul>
           </div>
         ))}
+        <div className="job">
+          <div className="job-head">
+            <span className="job-role">{edu.heading}</span>
+          </div>
+          <div className="job-meta">{edu.degree}</div>
+          <div className="job-meta">{edu.school}</div>
+        </div>
       </div>
     </section>
   );

@@ -105,6 +105,26 @@
     "bff": {
       "desc": "Clientul mobil nu vorbește niciodată direct cu serviciile — un Mobile BFF stă în față, modelează fiecare răspuns după ce are nevoie ecranul cu adevărat și reduce round trip-urile. Mai jos: cinci apeluri separate condensate într-un singur răspuns BFF, și cum semnalează o actualizare obligatorie.",
       "note": "// BFF-ul gestionează și versioning-ul — un client învechit primește un flag minSupportedVersion înainte să primească vreo dată."
+    },
+    "architecture": {
+      "desc": "În rolul meu actual stratul RN rulează în aplicații gazdă native iOS și Android, iar eu co-dețin acea graniță: un binar versionat, un contract de bridge tipizat pentru acțiunile gazdei și stare pe domenii în loc de un singur RootContext. Declanșează o acțiune a gazdei mai jos.",
+      "note": "// Doar contractul trece granița — RN nu atinge niciodată internele gazdei, iar gazda nu atinge starea RN."
+    },
+    "auth": {
+      "desc": "Autentificarea la Index Group folosea OAuth2 și OIDC cu gestionare sigură a token-urilor. Authorization Code cu PKCE este fluxul pe care ar trebui să-l folosească aplicațiile mobile: fără client secret în aplicație, iar un cod furat e inutil fără verifier. Rulează fluxul mai jos.",
+      "note": "// Refresh token-ul merge doar în Keychain/Keystore — access token-ul rămâne în memorie."
+    },
+    "rails": {
+      "desc": "Ruby on Rails face parte din trusa mea backend alături de Node.js — încă fără o aplicație Rails de producție livrată, deci așa aș construi un endpoint mobil: convenții de routing și params, interogări ActiveRecord fără N+1 și un serializer modelat pe ecran.",
+      "note": "// includes(:assignee) transformă 1 + N interogări în 2 — diferența dintre un ecran de listă rapid și unul lent."
+    },
+    "accounting": {
+      "desc": "Din sistemul de contabilitate financiară și ERP-ul magazinului de aur construite de mine în C# și SQL Server: fiecare tranzacție este o înregistrare în partidă dublă echilibrată, iar banii sunt unități minore întregi exacte, niciodată float. Înregistrează o factură mai jos.",
+      "note": "// Invariantul debit = credit trăiește în baza de date și în cod — un bug nu poate dezechilibra tăcut registrele."
+    },
+    "whitelabel": {
+      "desc": "Mai multe aplicații Index împărțeau o singură structură, configurată pe brand — culorile, logo-ul, URL-ul de bază al API-ului și feature flag-urile vin dintr-o configurație de brand, nu din cod forkuit. Alege un brand mai jos.",
+      "note": "// Un brand nou este un fișier de configurare și asset-uri de magazin — nu un codebase nou."
     }
   },
   "demoUI": {
@@ -308,14 +328,58 @@
       "step3": "Header de răspuns: X-Min-Supported-Version: 4.2.0",
       "step4": "Build-ul clientului 4.1.0 e sub minim → actualizare obligatorie",
       "step5": "✓ Un singur round trip, deja modelat pentru acest ecran"
+    },
+    "architecture": {
+      "runButton": "Deschide tichet din RN",
+      "placeholder": "Declanșează o acțiune a gazdei pentru a urmări contractul de bridge →",
+      "step1": "RN: hostActions.openTicket({ id: 'ITEM-4821' })",
+      "step2": "Verificare contract: acțiune înregistrată, payload conform cu schema v3",
+      "step3": "Gazdă nativă (Swift/Kotlin): TicketRouter.open('ITEM-4821')",
+      "step4": "Gazda returnează { ok: true } — starea de domeniu RN neatinsă",
+      "step5": "✓ Doar contractul a trecut granița"
+    },
+    "auth": {
+      "runButton": "Autentificare (PKCE)",
+      "placeholder": "Rulează fluxul de autentificare pentru a urmări schimbul PKCE →",
+      "step1": "Aplicație: generează code_verifier, derivă code_challenge (S256)",
+      "step2": "Deschide browserul de sistem: /authorize?response_type=code&code_challenge=…",
+      "step3": "Utilizatorul se autentifică la furnizorul de identitate, redirect în aplicație cu ?code=…",
+      "step4": "POST /token cu code + code_verifier → access, refresh, id_token",
+      "step5": "✓ Refresh token stocat în Keychain, access token păstrat în memorie"
+    },
+    "rails": {
+      "runButton": "GET /api/v1/tickets",
+      "placeholder": "Trimite cererea pentru a urmări ciclul cererii Rails →",
+      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
+      "step2": "before_action: authenticate! verifică bearer token-ul",
+      "step3": "Strong params: page, per_page, status filtrate și validate",
+      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 interogări, fără N+1",
+      "step5": "✓ 200 OK — serializer-ul returnează doar câmpurile pe care le randează ecranul"
+    },
+    "accounting": {
+      "runButton": "Înregistrează factura #1042",
+      "placeholder": "Înregistrează factura pentru a vedea echilibrul notei contabile →",
+      "step1": "Factura #1042: 1.000,00 + 14% TVA = 1.140,00 (stocat ca 114000 unități minore)",
+      "step2": "Debit Clienți 1.140,00",
+      "step3": "Credit Venituri din vânzări 1.000,00",
+      "step4": "Credit TVA de plată 140,00",
+      "step5": "✓ Debit 1.140,00 = Credit 1.140,00 — nota contabilă echilibrată"
+    },
+    "whitelabel": {
+      "placeholder": "Alege un brand pentru a urmări configurația build-ului →",
+      "step1": "Selectează build flavor: {{brand}}",
+      "step2": "Încarcă configurația brandului — culori, logo, URL API, feature flags",
+      "step3": "Injectează theme tokens și feature flags la rădăcina aplicației",
+      "step4": "Aceleași ecrane, aceleași componente, aspect specific brandului",
+      "step5": "✓ Un singur codebase, încă o listare în magazin"
     }
   },
   "hero": {
-    "eyebrow": "Inginer Software Senior · React Native ca nucleu · 10 Ramadan, Egipt",
+    "eyebrow": "Inginer Software Senior · Arhitectură mobilă · React Native ca nucleu · 10 Ramadan, Egipt",
     "h1Line1": "Construiesc stratul unde",
     "h1Pre": "JavaScript întâlnește codul ",
     "h1Accent": "nativ",
-    "tagline": "Inginer software senior cu <0>6 ani</0> de experiență în inginerie software, dintre care <0>5 ani</0> dedicați construirii de aplicații React Native în producție pentru SaaS enterprise (construcții), e-commerce și logistică. Pe lângă React Native, aduc experiență practică în <0>integrarea nativă iOS și Android</0> — Swift/Kotlin, module native personalizate, binare native versionate și arhitecturi de host RN încorporate. Sunt specializat în optimizarea performanței, adoptarea <0>New Architecture</0> și standardizarea codebase-ului, inclusiv arhitectura unor tipare de containere modulare adoptate în aplicații enterprise. Livrez soluții mobile cu impact ridicat și acoperite de teste, cu aspirația pe termen lung de a evolua către un rol de <0>Team Lead</0>.",
+    "tagline": "Inginer software senior cu <0>peste 7 ani</0> de experiență, dintre care <0>peste 5 ani</0> dedicați construirii de aplicații React Native în producție pentru SaaS enterprise (construcții), e-commerce și logistică. Munca mea se situează tot mai mult la <0>nivel de arhitectură</0>: granițe de module între React Native și aplicațiile gazdă native, contracte de bridge nativ, arhitectură de stare și date, sincronizare offline-first, performanță, securitate și pipeline-uri de release. Pe lângă React Native, aduc experiență practică în <0>integrarea nativă iOS și Android</0> — Swift/Kotlin, module native personalizate, binare native versionate și arhitecturi gazdă RN încorporate — plus backend în Node.js în spatele aplicațiilor mobile, cu Ruby on Rails și SQL în trusa mea. Formarea mea în Management Information Systems și mentalitatea contabilă modelează felul în care transform problemele de business în soluții structurate și ușor de întreținut. Sunt specializat în optimizarea performanței, adoptarea <0>New Architecture</0> și standardizarea codebase-ului, și țintesc spre un rol de <0>Mobile Architect</0> și Team Lead.",
     "ctaPrimary": "Vezi-o în acțiune",
     "ctaSecondary": "Contactează-mă",
     "stackLabel": "Unde lucrez",
@@ -364,6 +428,16 @@
         "name": "Pair programming cu AI",
         "detail": "Claude Code integrat în workflow-ul zilnic — scaffolding, refactorizări, generare de teste — a accelerat livrarea funcționalităților cu ~25-30% pe parcursul ciclurilor de sprint",
         "tag": "Claude Code · Cursor AI · GitHub Copilot"
+      },
+      {
+        "name": "Graniță de modul și contracte de bridge",
+        "detail": "O graniță binară versionată cu aplicațiile gazdă native și un contract de bridge tipizat pentru acțiunile gazdei — doar contractul trece între RN și nativ",
+        "tag": "graniță de modul · contract de bridge · aplicație gazdă"
+      },
+      {
+        "name": "Strat API Backend-for-Frontend",
+        "detail": "Endpoint-uri Node.js orientate spre aplicație în spatele aplicațiilor mobile — auth OAuth2/OIDC, SQL, răspunsuri modelate pe ecran",
+        "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
     ]
   },
@@ -377,7 +451,8 @@
       "geetClient": "Aplicație de livrare pentru consumatori — magazine, colete și cereri de curierat la cerere.",
       "geetProvider": "Aplicație pentru furnizori pentru gestionarea ofertelor de livrare, rutelor și predarea comenzilor.",
       "flow": "Aplicație de gestionare a inventarului creată pentru a îmbunătăți eficiența operațională zilnică.",
-      "sanabel": "Conectează utilizatorii cu inițiative caritabile comunitare care au nevoie de sprijin."
+      "sanabel": "Conectează utilizatorii cu inițiative caritabile comunitare care au nevoie de sprijin.",
+      "dahab": "Optimizarea ERP-ului financiar al unui magazin de aur cu mai multe filiale din Arabia Saudită — C#, DevExpress, WinForms și Microsoft SQL Server."
     }
   },
   "demos": {
@@ -406,18 +481,24 @@
       "nodeapi": "API Node.js",
       "reactweb": "React și Next.js",
       "security": "Securitate și criptografie",
-      "bff": "Mobile BFF"
+      "bff": "Mobile BFF",
+      "architecture": "Arhitectură mobilă",
+      "auth": "OAuth2 și OIDC",
+      "rails": "Ruby on Rails",
+      "accounting": "Mentalitate contabilă",
+      "whitelabel": "Aplicații multi-brand"
     }
   },
   "experience": {
     "heading": "Experiență",
-    "subheading": "Șase ani în mobile, e-commerce, logistică și sisteme desktop enterprise.",
+    "subheading": "Peste șapte ani în mobil, web, backend, e-commerce, logistică și sisteme desktop enterprise.",
     "jobs": [
       {
         "role": "Inginer React Native Senior — PlanRadar",
         "period": "Sept 2024 — Prezent",
         "meta": "Remote (Viena, Austria) · SaaS pentru construcții și imobiliare",
         "bullets": [
+          "Co-responsabil pentru deciziile de arhitectură ale stratului React Native: granița de modul cu aplicațiile gazdă native (un pachet XCFramework și AAR versionat, astfel încât echipele native să nu aibă nevoie de Node sau Yarn), contractul de bridge nativ pentru acțiunile gazdei, granițele de stare pe domenii (RootContext împărțit în contexte de domeniu) și un pattern de container reutilizabil folosit acum pentru modale și navigare.",
           "Co-arhitect al împachetării React Native ca binar nativ versionat (XCFramework + AAR), eliminând necesitatea toolchain-ului Node/Yarn pentru echipele native.",
           "A condus migrarea platformei la React Native 0.85, activând Hermes și New Architecture (TurboModules/Fabric).",
           "A stabilit un model de containere pe straturi — ecrane → HOC-uri → hooks/helpers — adoptat ca standard în modale și navigare, cu Animated API pentru tranziții.",
@@ -430,35 +511,54 @@
         ]
       },
       {
-        "role": "Dezvoltator React Native — Index Group",
-        "period": "Nov 2021 — Aug 2024",
+        "role": "Inginer software (React Native și Web) — Index Group",
+        "period": "Aug 2021 — Aug 2024",
         "meta": "La sediu (Ismailia, Egipt) · E-commerce și logistică",
         "bullets": [
           "A redus timpii de răspuns API cu 40% sub sarcini mari prin optimizarea strategiilor de preluare a datelor.",
           "A proiectat o structură modulară de foldere care a redus timpul de întreținere a codului cu 30%.",
           "A integrat notificări push, deep linking, Universal Links și funcționalitate de chat în aplicații de producție, folosind React Query, Redux Toolkit și React Navigation pentru date și stare, Reanimated pentru animații, și CodePush pentru livrare OTA.",
-          "A colaborat îndeaproape cu echipele de produs și design pentru a traduce design-urile Figma în specificații tehnice, semnalând constrângerile de implementare în timpul planificării sprintului."
+          "A colaborat îndeaproape cu echipele de produs și design pentru a traduce design-urile Figma în specificații tehnice, semnalând constrângerile de implementare în timpul planificării sprintului.",
+          "Am construit funcționalități web în React și Next.js cu TypeScript: componente și hooks reutilizabile, stare și preluare de date cu React Query și Redux Toolkit, layout-uri responsive și integrare de API-uri REST, revizuite prin pull request-uri Git cu echipa.",
+          "Am remediat bug-uri și am adăugat endpoint-uri orientate spre aplicație în backend-ul Node.js din spatele aplicațiilor mobile (un strat API în stil backend-for-frontend), mai ales acolo unde erau implicate interogări SQL.",
+          "Am implementat autentificarea și autorizarea cu OAuth2 și OIDC, inclusiv gestionarea sigură a token-urilor și cereri API autentificate.",
+          "Am lucrat la aplicații multi-brand și white-label: aceeași structură de aplicație a fost reutilizată și configurată pe brand în mai multe aplicații Index.",
+          "Am livrat actualizări JavaScript over the air cu CodePush și am publicat prin magazine în sprinturi Agile."
         ]
       },
       {
         "role": "Dezvoltator de aplicații Windows — Micro Arabs",
-        "period": "Aug 2020 — Nov 2021",
+        "period": "Aug 2019 — Nov 2021",
         "meta": "Remote (Irak) · Sisteme desktop enterprise",
         "bullets": [
           "A construit aplicații desktop enterprise cu C#, WinForms și DevExpress.",
           "A optimizat interogări SQL Server și a integrat comunicare în timp real prin RestSharp și Twilio.",
           "A proiectat un sistem de contabilitate financiară, traducând nevoile de business ale clientului într-o soluție pentru probleme operaționale de bază.",
-          "A analizat fluxurile de lucru de business și a proiectat module ERP pentru punct de vânzare, control al inventarului și gestionare a depozitelor pe mai multe filiale."
+          "A analizat fluxurile de lucru de business și a proiectat module ERP pentru punct de vânzare, control al inventarului și gestionare a depozitelor pe mai multe filiale.",
+          "Am colectat cerințe de la clienți și părți interesate, le-am documentat ca specificații de sistem și fluxuri de lucru și am structurat designul bazei de date SQL Server din spatele fiecărui modul înainte de dezvoltare.",
+          "Am construit proceduri de testare pentru depanare mai rapidă, cu accent pe îmbunătățirea vitezei de randare a interfeței."
         ]
       }
-    ]
+    ],
+    "education": {
+      "heading": "Educație",
+      "degree": "Licență în Sisteme Informatice de Management (MIS)",
+      "school": "Future Academy, Higher Future Institute for Specialized Technological Studies — Cairo, Egipt"
+    }
   },
   "skills": {
     "heading": "Competențe",
     "subheading": "Ce folosesc zi de zi.",
     "groups": [
       {
+        "title": "Arhitectură mobilă",
+        "desc": "Munca mea se situează tot mai mult la nivel de arhitectură — granițe de module între React Native și aplicațiile gazdă native, contracte de bridge nativ, arhitectură de stare și date, sincronizare offline-first, performanță, securitate și pipeline-uri de release. Obiectiv: Mobile Architect."
+      },
+      {
         "title": "Framework de bază și limbaje"
+      },
+      {
+        "title": "Web și Front-End"
       },
       {
         "title": "New Architecture și nativ"
@@ -477,6 +577,10 @@
       },
       {
         "title": "Date și timp real"
+      },
+      {
+        "title": "Backend și baze de date",
+        "desc": "Endpoint-uri Node.js în stil backend-for-frontend și remedieri SQL în spatele aplicațiilor mobile Index; Ruby on Rails, SQL Server și C# completează trusa."
       },
       {
         "title": "Stocare și securitate"
@@ -504,6 +608,10 @@
         "desc": "Formarea mea în MIS îmi modelează abordarea în inginerie — culegere de cerințe, mapare a proceselor de business, și traducerea nevoilor de business în specificații tehnice, demonstrat în proiectarea sistemelor ERP și financiare la Micro Arabs."
       },
       {
+        "title": "Sisteme financiare și contabile",
+        "desc": "Mentalitate contabilă din construirea de sisteme de contabilitate financiară și ERP (Micro Arabs, Dahab): registre echilibrate, aritmetică monetară exactă și traducerea nevoilor de business ale clientului în soluții pentru problemele operaționale de bază."
+      },
+      {
         "title": "Fundal tehnic",
         "desc": "Experiență anterioară în software desktop enterprise la Micro Arabs, înainte de trecerea la mobile — aplicații corporative de linie de business construite pe C# și WinForms."
       },
@@ -519,7 +627,7 @@
   },
   "contact": {
     "heading": "Hai să construim ceva.",
-    "subheading": "Deschis către roluri React Native senior — remote, cu bază în 10 Ramadan, sau dispus să mă relochez.",
+    "subheading": "Deschis pentru roluri senior de inginerie software — mobil (React Native), web, backend, arhitectură mobilă și team lead — remote, cu sediul în 10th of Ramadan City, sau dispus să mă mut.",
     "resumeLabel": "CV-ul meu ↗",
     "footnote": "Proiectat și construit de mine — React, TypeScript, CSS simplu, publicat pe Vercel. Fără template.",
     "formHeading": "Trimite un mesaj",

@@ -105,6 +105,26 @@
     "bff": {
       "desc": "Mobilklienten pratar aldrig direkt med tjänsterna — en Mobile BFF står framför dem, formar varje svar efter vad skärmen faktiskt behöver och minskar antalet round trips. Nedan: fem separata anrop sammanslagna till ett enda BFF-svar, och hur den signalerar en obligatorisk uppdatering.",
       "note": "// BFF:en äger även versionshanteringen — en föråldrad klient får en minSupportedVersion-flagga innan den får någon data alls."
+    },
+    "architecture": {
+      "desc": "I min nuvarande roll körs RN-lagret inuti native iOS- och Android-värdappar, och jag är medägare till den gränsen: en versionerad binär, ett typat bridge-kontrakt för värdåtgärder och domäntillstånd istället för en enda RootContext. Utlös en värdåtgärd nedan.",
+      "note": "// Bara kontraktet korsar gränsen — RN når aldrig värdens interna delar, och värden når aldrig RN-tillståndet."
+    },
+    "auth": {
+      "desc": "Autentiseringen på Index Group använde OAuth2 och OIDC med säker tokenhantering. Authorization Code med PKCE är flödet mobilappar bör använda: ingen client secret i appen, och en stulen kod är värdelös utan verifier. Kör flödet nedan.",
+      "note": "// Refresh-token går bara till Keychain/Keystore — access-token stannar i minnet."
+    },
+    "rails": {
+      "desc": "Ruby on Rails är en del av min backend-verktygslåda vid sidan av Node.js — ingen levererad produktions-Rails-app än, så så här skulle jag bygga en mobilvänd endpoint: konventioner för routing och params, ActiveRecord-frågor utan N+1 och en serializer formad för skärmen.",
+      "note": "// includes(:assignee) gör 1 + N frågor till 2 — skillnaden mellan en snabb och en långsam listskärm."
+    },
+    "accounting": {
+      "desc": "Från det finansiella bokföringssystemet och guldbutikens ERP jag byggde i C# och SQL Server: varje transaktion är en balanserad dubbel bokföring och pengar är exakta heltal i minsta enhet, aldrig floats. Bokför en faktura nedan.",
+      "note": "// Invarianten debet = kredit lever i databasen och koden — en bugg kan inte tyst rubba balansen i böckerna."
+    },
+    "whitelabel": {
+      "desc": "Flera av Index-apparna delade en appstruktur, konfigurerad per varumärke — färger, logotyp, API-bas-URL och feature flags kommer från en brand-konfiguration, inte från forkad kod. Välj ett varumärke nedan.",
+      "note": "// Ett nytt varumärke är en konfigurationsfil och butikstillgångar — inte en ny kodbas."
     }
   },
   "demoUI": {
@@ -308,14 +328,58 @@
       "step3": "Svarshuvud: X-Min-Supported-Version: 4.2.0",
       "step4": "Klientbygget 4.1.0 är under minimum → obligatorisk uppdatering",
       "step5": "✓ En enda round trip, redan formad för den här skärmen"
+    },
+    "architecture": {
+      "runButton": "Öppna ärende från RN",
+      "placeholder": "Utlös en värdåtgärd för att spåra bridge-kontraktet →",
+      "step1": "RN: hostActions.openTicket({ id: 'ITEM-4821' })",
+      "step2": "Kontraktskontroll: åtgärd registrerad, payload matchar schema v3",
+      "step3": "Native värd (Swift/Kotlin): TicketRouter.open('ITEM-4821')",
+      "step4": "Värden returnerar { ok: true } — RN:s domäntillstånd orört",
+      "step5": "✓ Bara kontraktet korsade gränsen"
+    },
+    "auth": {
+      "runButton": "Logga in (PKCE)",
+      "placeholder": "Kör inloggningsflödet för att spåra PKCE-utbytet →",
+      "step1": "App: generera code_verifier, härled code_challenge (S256)",
+      "step2": "Öppna systemwebbläsaren: /authorize?response_type=code&code_challenge=…",
+      "step3": "Användaren loggar in hos identitetsleverantören, omdirigering till appen med ?code=…",
+      "step4": "POST /token med code + code_verifier → access, refresh, id_token",
+      "step5": "✓ Refresh-token lagrad i Keychain, access-token hålls i minnet"
+    },
+    "rails": {
+      "runButton": "GET /api/v1/tickets",
+      "placeholder": "Skicka förfrågan för att spåra Rails förfrågningscykel →",
+      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
+      "step2": "before_action: authenticate! verifierar bearer-token",
+      "step3": "Strong params: page, per_page, status filtreras och valideras",
+      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 frågor, ingen N+1",
+      "step5": "✓ 200 OK — serializern returnerar bara de fält skärmen renderar"
+    },
+    "accounting": {
+      "runButton": "Bokför faktura #1042",
+      "placeholder": "Bokför fakturan för att se verifikatet balansera →",
+      "step1": "Faktura #1042: 1 000,00 + 14 % moms = 1 140,00 (lagrad som 114000 minsta enheter)",
+      "step2": "Debet Kundfordringar 1 140,00",
+      "step3": "Kredit Försäljningsintäkter 1 000,00",
+      "step4": "Kredit Utgående moms 140,00",
+      "step5": "✓ Debet 1 140,00 = Kredit 1 140,00 — verifikat balanserat"
+    },
+    "whitelabel": {
+      "placeholder": "Välj ett varumärke för att spåra bygg-konfigurationen →",
+      "step1": "Välj build flavor: {{brand}}",
+      "step2": "Ladda brand-konfiguration — färger, logotyp, API-URL, feature flags",
+      "step3": "Injicera theme tokens och feature flags i appens rot",
+      "step4": "Samma skärmar, samma komponenter, varumärkesspecifikt utseende",
+      "step5": "✓ En kodbas, ännu en butikslistning"
     }
   },
   "hero": {
-    "eyebrow": "Senior mjukvaruingenjör · React Native i kärnan · Tionde Ramadan, Egypten",
+    "eyebrow": "Senior mjukvaruingenjör · Mobilarkitektur · React Native i kärnan · Tionde Ramadan, Egypten",
     "h1Line1": "Jag bygger lagret där",
     "h1Pre": "JavaScript möter ",
     "h1Accent": "native",
-    "tagline": "Senior mjukvaruingenjör med <0>6 års</0> erfarenhet av mjukvaruutveckling, varav <0>5 år</0> med att bygga produktions-React Native-applikationer inom enterprise-SaaS (bygg), e-handel och logistik. Utöver kärnan i React Native har jag praktisk erfarenhet av <0>native iOS- och Android-integration</0> — Swift/Kotlin, egna native-moduler, versionerade native-binärer och inbäddade RN-värdarkitekturer. Jag är specialiserad på prestandaoptimering, införande av <0>New Architecture</0>, och standardisering av kodbasen, inklusive arkitektur av modulära container-mönster som antagits inom hela verksamheten. Fokuserad på att leverera högeffektiva, testsäkrade mobila lösningar, med långsiktig ambition att växa in i en <0>Team Lead</0>-roll.",
+    "tagline": "Senior mjukvaruingenjör med <0>över 7 års</0> erfarenhet, varav <0>över 5 år</0> med att bygga produktions-React Native-applikationer inom enterprise-SaaS (bygg), e-handel och logistik. Mitt arbete ligger alltmer på <0>arkitekturnivå</0>: modulgränser mellan React Native och native värdappar, native bridge-kontrakt, tillstånds- och dataarkitektur, offline-first-synk, prestanda, säkerhet och release-pipelines. Utöver kärnan i React Native har jag praktisk erfarenhet av <0>native iOS- och Android-integration</0> — Swift/Kotlin, egna native-moduler, versionerade native-binärer och inbäddade RN-värdarkitekturer — samt backend i Node.js bakom mobilappar, med Ruby on Rails och SQL i verktygslådan. Min bakgrund inom Management Information Systems och min bokföringstänkande formar hur jag omvandlar affärsproblem till strukturerade, underhållbara lösningar. Jag är specialiserad på prestandaoptimering, införande av <0>New Architecture</0> och standardisering av kodbasen, och siktar på att växa in i en roll som <0>Mobile Architect</0> och Team Lead.",
     "ctaPrimary": "Se det i praktiken",
     "ctaSecondary": "Kom i kontakt",
     "stackLabel": "Var jag arbetar",
@@ -364,6 +428,16 @@
         "name": "AI-parprogrammering",
         "detail": "Claude Code invävt i det dagliga arbetsflödet — scaffolding, refaktorering, testgenerering — snabbade upp funktionsleverans med ~25-30% över sprintcykler",
         "tag": "Claude Code · Cursor AI · GitHub Copilot"
+      },
+      {
+        "name": "Modulgräns & bridge-kontrakt",
+        "detail": "En versionerad binärgräns mot native värdappar och ett typat bridge-kontrakt för värdåtgärder — bara kontraktet korsar mellan RN och native",
+        "tag": "modulgräns · bridge-kontrakt · värdapp"
+      },
+      {
+        "name": "Backend-for-Frontend-API-lager",
+        "detail": "Appvända Node.js-endpoints bakom mobilapparna — OAuth2/OIDC-auth, SQL, svar formade per skärm",
+        "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
     ]
   },
@@ -377,7 +451,8 @@
       "geetClient": "Konsumentleveransapp för butiker, paket och on-demand-kurirförfrågningar.",
       "geetProvider": "Leverantörsapp för att hantera leveranserbjudanden, ruttplanering och orderöverlämning.",
       "flow": "Lagerhanteringsapp byggd för att förbättra den dagliga operativa effektiviteten.",
-      "sanabel": "Kopplar samman användare med välgörenhetsinitiativ i lokalsamhället som behöver stöd."
+      "sanabel": "Kopplar samman användare med välgörenhetsinitiativ i lokalsamhället som behöver stöd.",
+      "dahab": "Optimering av det finansiella ERP-systemet för en guldbutik med flera filialer i Saudiarabien — C#, DevExpress, WinForms och Microsoft SQL Server."
     }
   },
   "demos": {
@@ -406,18 +481,24 @@
       "nodeapi": "Node.js API",
       "reactweb": "React & Next.js",
       "security": "Säkerhet & kryptering",
-      "bff": "Mobile BFF"
+      "bff": "Mobile BFF",
+      "architecture": "Mobilarkitektur",
+      "auth": "OAuth2 & OIDC",
+      "rails": "Ruby on Rails",
+      "accounting": "Bokföringstänkande",
+      "whitelabel": "Multi-brand-appar"
     }
   },
   "experience": {
     "heading": "Erfarenhet",
-    "subheading": "Sex år inom mobil, e-handel, logistik och enterprise-desktopsystem.",
+    "subheading": "Över sju år inom mobil, webb, backend, e-handel, logistik och enterprise-desktopsystem.",
     "jobs": [
       {
         "role": "Senior React Native Engineer — PlanRadar",
         "period": "Sep 2024 — Nu",
         "meta": "Distans (Wien, Österrike) · SaaS för bygg- och fastighetsbranschen",
         "bullets": [
+          "Medägare av arkitekturbesluten för React Native-lagret: modulgränsen mot native värdappar (ett versionerat XCFramework- och AAR-paket, så att native-team varken behöver Node eller Yarn), native bridge-kontraktet för värdåtgärder, domänbaserade tillståndsgränser (RootContext uppdelad i domänkontexter) och ett återanvändbart containermönster som nu används för modaler och navigering.",
           "Sam-arkitekterade React Natives paketering som en versionerad native-binär (XCFramework + AAR), vilket tog bort kravet på Node/Yarn-verktygskedja för native-team.",
           "Ledde plattformsmigreringen till React Native 0.85, vilket möjliggjorde Hermes och New Architecture (TurboModules/Fabric).",
           "Etablerade ett skiktat containermönster — skärmar → HOCs → hooks/helpers — antaget som standard för modaler och navigering, med Animated API som drev övergångarna.",
@@ -430,35 +511,54 @@
         ]
       },
       {
-        "role": "React Native Developer — Index Group",
-        "period": "Nov 2021 — Aug 2024",
+        "role": "Mjukvaruutvecklare (React Native och Web) — Index Group",
+        "period": "Aug 2021 — Aug 2024",
         "meta": "På plats (Ismailia, Egypten) · E-handel & logistik",
         "bullets": [
           "Minskade API-svarstider med 40% under hög datalast genom optimering av hämtningsstrategier.",
           "Designade en modulär mappstruktur som minskade underhållstiden för koden med 30%.",
           "Integrerade push-notiser, deep linking, Universal Links och chattfunktionalitet i produktionsappar, med React Query, Redux Toolkit och React Navigation för data och tillstånd, Reanimated för animation, och CodePush för OTA-leverans.",
-          "Samarbetade med produkt- och designteam för att översätta Figma-design till tekniska specifikationer och flagga implementationsbegränsningar under sprintplanering."
+          "Samarbetade med produkt- och designteam för att översätta Figma-design till tekniska specifikationer och flagga implementationsbegränsningar under sprintplanering.",
+          "Byggde webbfunktioner i React och Next.js med TypeScript: återanvändbara komponenter och hooks, tillstånd och datahämtning med React Query och Redux Toolkit, responsiva layouter och REST API-integration, granskade via Git pull requests med teamet.",
+          "Åtgärdade buggar och lade till appvända endpoints i Node.js-backend bakom mobilapparna (ett API-lager i backend-for-frontend-stil), mest där SQL-frågor var inblandade.",
+          "Implementerade autentisering och auktorisering med OAuth2 och OIDC, inklusive säker tokenhantering och autentiserade API-anrop.",
+          "Arbetade med multi-brand- och white-label-appar: samma appstruktur återanvändes och konfigurerades per varumärke över flera av Index-apparna.",
+          "Levererade JavaScript-uppdateringar over the air med CodePush och släppte via butikerna i Agile-sprintar."
         ]
       },
       {
         "role": "Windows Application Developer — Micro Arabs",
-        "period": "Aug 2020 — Nov 2021",
+        "period": "Aug 2019 — Nov 2021",
         "meta": "Distans (Irak) · Enterprise-desktopsystem",
         "bullets": [
           "Byggde enterprise-desktopapplikationer med C#, WinForms och DevExpress.",
           "Optimerade SQL Server-frågor och integrerade realtidskommunikation via RestSharp och Twilio.",
           "Designade ett ekonomisystem, och översatte kundens affärsbehov till en lösning för centrala operativa problem.",
-          "Analyserade affärsflöden och designade ERP-moduler för kassasystem, lagerkontroll och lagerhantering över flera filialer."
+          "Analyserade affärsflöden och designade ERP-moduler för kassasystem, lagerkontroll och lagerhantering över flera filialer.",
+          "Samlade in krav från kunder och intressenter, dokumenterade dem som systemspecifikationer och arbetsflöden, och strukturerade SQL Server-databasdesignen bakom varje modul före utveckling.",
+          "Byggde testprocedurer för snabbare felsökning, med fokus på att förbättra renderingshastigheten i användargränssnittet."
         ]
       }
-    ]
+    ],
+    "education": {
+      "heading": "Utbildning",
+      "degree": "Kandidatexamen i Management Information Systems (MIS)",
+      "school": "Future Academy, Higher Future Institute for Specialized Technological Studies — Kairo, Egypten"
+    }
   },
   "skills": {
     "heading": "Kompetenser",
     "subheading": "Det jag använder dagligen.",
     "groups": [
       {
+        "title": "Mobilarkitektur",
+        "desc": "Mitt arbete ligger alltmer på arkitekturnivå — modulgränser mellan React Native och native värdappar, native bridge-kontrakt, tillstånds- och dataarkitektur, offline-first-synk, prestanda, säkerhet och release-pipelines. Mål: Mobile Architect."
+      },
+      {
         "title": "Kärnramverk & språk"
+      },
+      {
+        "title": "Webb & Front-End"
       },
       {
         "title": "New Architecture & Native"
@@ -477,6 +577,10 @@
       },
       {
         "title": "Data & realtid"
+      },
+      {
+        "title": "Backend & databaser",
+        "desc": "Node.js-endpoints i backend-for-frontend-stil och SQL-åtgärder bakom Index mobilappar; Ruby on Rails, SQL Server och C# kompletterar verktygslådan."
       },
       {
         "title": "Lagring & säkerhet"
@@ -504,6 +608,10 @@
         "desc": "Min MIS-bakgrund präglar hur jag angriper ingenjörsarbete — kravinsamling, kartläggning av affärsprocesser, och att översätta affärsbehov till tekniska specifikationer, vilket visades i ERP- och ekonomisystemdesign hos Micro Arabs."
       },
       {
+        "title": "Finans- & bokföringssystem",
+        "desc": "Ett bokföringstänkande från att bygga finansiella bokföringssystem och ERP (Micro Arabs, Dahab): balanserade huvudböcker, exakt penningaritmetik och att översätta kundens affärsbehov till lösningar för deras centrala operativa problem."
+      },
+      {
         "title": "Teknisk bakgrund",
         "desc": "Tidigare erfarenhet av enterprise-desktopprogramvara hos Micro Arabs, innan övergången till mobil — företagsinterna verksamhetsapplikationer byggda på C# och WinForms."
       },
@@ -519,7 +627,7 @@
   },
   "contact": {
     "heading": "Låt oss bygga något.",
-    "subheading": "Öppen för seniora React Native-roller — distans, baserad i Tionde Ramadan, eller villig att flytta.",
+    "subheading": "Öppen för seniora mjukvaruutvecklingsroller — mobil (React Native), webb, backend, mobilarkitektur och teamledare — distans, baserad i 10th of Ramadan City, eller villig att flytta.",
     "resumeLabel": "Mitt CV ↗",
     "footnote": "Designad & byggd av mig — React, TypeScript, ren CSS, driftsatt på Vercel. Ingen mall.",
     "formHeading": "Skicka ett meddelande",

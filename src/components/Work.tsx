@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { useReveal } from '../hooks/useReveal';
 
 type Project = {
-  icon: string;
-  alt: string;
+  icon?: string;
+  alt?: string;
   title: string;
   descKey: string;
   playStore?: string;
@@ -65,6 +65,10 @@ const PROJECTS: Project[] = [
     descKey: 'sanabel',
     playStore: 'https://play.google.com/store/apps/details?id=com.sanabel',
   },
+  {
+    title: 'Dahab',
+    descKey: 'dahab',
+  },
 ];
 
 export default function Work() {
@@ -81,7 +85,11 @@ export default function Work() {
           {PROJECTS.map((p) => (
             <div className="card" key={p.title}>
               <div className="card-head">
-                <img className="card-icon" src={p.icon} alt={p.alt} loading="lazy" />
+                {p.icon ? (
+                  <img className="card-icon" src={p.icon} alt={p.alt} loading="lazy" />
+                ) : (
+                  <div className="card-icon card-icon-fallback" aria-hidden="true">{p.title[0]}</div>
+                )}
                 <div className="card-title" style={{ marginBottom: 0 }}>{p.title}</div>
               </div>
               <div className="card-desc">{t(`work.projects.${p.descKey}`)}</div>

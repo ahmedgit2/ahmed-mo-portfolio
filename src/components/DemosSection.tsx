@@ -25,12 +25,22 @@ import NodeApiDemo from '../demos/NodeApiDemo';
 import ReactWebDemo from '../demos/ReactWebDemo';
 import SecurityDemo from '../demos/SecurityDemo';
 import BffDemo from '../demos/BffDemo';
+import ArchitectureDemo from '../demos/ArchitectureDemo';
+import AuthDemo from '../demos/AuthDemo';
+import RailsDemo from '../demos/RailsDemo';
+import AccountingDemo from '../demos/AccountingDemo';
+import WhiteLabelDemo from '../demos/WhiteLabelDemo';
 
 const DEMO_COMPONENTS: Record<DemoId, React.ComponentType> = {
   list: ListPerfDemo,
   storage: StorageDemo,
   security: SecurityDemo,
   bff: BffDemo,
+  architecture: ArchitectureDemo,
+  auth: AuthDemo,
+  rails: RailsDemo,
+  accounting: AccountingDemo,
+  whitelabel: WhiteLabelDemo,
   sync: SyncDemo,
   firebase: FirebaseDemo,
   restapi: RestApiDemo,

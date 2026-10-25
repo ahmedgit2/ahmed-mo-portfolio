@@ -105,6 +105,26 @@
     "bff": {
       "desc": "Mobil istemci hiçbir zaman servislerle doğrudan konuşmaz — bir Mobile BFF önlerinde durur, her yanıtı ekranın gerçekten ihtiyaç duyduğu şekilde biçimlendirir ve gidiş-dönüşleri azaltır. Aşağıda: beş ayrı çağrı tek bir BFF yanıtında birleştirildi, ve zorunlu güncellemeyi nasıl sinyallediği.",
       "note": "// BFF ayrıca versiyonlamayı da yönetir — eski bir istemci herhangi bir veri almadan önce bir minSupportedVersion bayrağı alır."
+    },
+    "architecture": {
+      "desc": "Mevcut işimde RN katmanı native iOS ve Android host uygulamaların içinde çalışıyor ve bu sınırın ortak sahibiyim: sürümlenmiş bir binary, host eylemleri için tipli bir köprü sözleşmesi ve tek bir RootContext yerine alan bazlı durum. Aşağıda bir host eylemi tetikleyin.",
+      "note": "// Sınırı yalnızca sözleşme geçer — RN host'un içine, host da RN durumuna asla uzanmaz."
+    },
+    "auth": {
+      "desc": "Index Group'ta kimlik doğrulama, güvenli token yönetimiyle OAuth2 ve OIDC kullandı. PKCE'li Authorization Code, mobil uygulamaların kullanması gereken akıştır: uygulamada client secret yok ve çalınan bir code verifier olmadan işe yaramaz. Akışı aşağıda çalıştırın.",
+      "note": "// Refresh token yalnızca Keychain/Keystore'a gider — access token bellekte kalır."
+    },
+    "rails": {
+      "desc": "Ruby on Rails, Node.js'in yanında backend araç setimin parçası — henüz teslim edilmiş bir production Rails uygulaması yok, bu yüzden mobil odaklı bir endpoint'i şöyle kurardım: yönlendirme ve params kuralları, N+1 olmayan ActiveRecord sorguları ve ekrana göre şekillendirilmiş bir serializer.",
+      "note": "// includes(:assignee) 1 + N sorguyu 2'ye indirir — hızlı ve yavaş liste ekranı arasındaki fark."
+    },
+    "accounting": {
+      "desc": "C# ve SQL Server ile kurduğum finansal muhasebe sisteminden ve altın dükkânı ERP'sinden: her işlem dengeli bir çift taraflı yevmiye kaydıdır ve para kesin tamsayı alt birimlerdir, asla float değil. Aşağıda bir fatura kaydedin.",
+      "note": "// Borç = alacak değişmezi hem veritabanında hem kodda yaşar — bir hata defterleri sessizce dengesizleştiremez."
+    },
+    "whitelabel": {
+      "desc": "Birkaç Index uygulaması tek bir uygulama yapısını paylaşıyordu, marka başına yapılandırılmış — renkler, logo, API taban URL'si ve feature flag'ler çatallanmış koddan değil, bir marka yapılandırmasından gelir. Aşağıda bir marka seçin.",
+      "note": "// Yeni bir marka bir yapılandırma dosyası ve mağaza varlıklarıdır — yeni bir kod tabanı değil."
     }
   },
   "demoUI": {
@@ -308,14 +328,58 @@
       "step3": "Yanıt başlığı: X-Min-Supported-Version: 4.2.0",
       "step4": "İstemci sürümü 4.1.0 minimumun altında → zorunlu güncelleme",
       "step5": "✓ Tek gidiş-dönüş, zaten bu ekran için biçimlendirilmiş"
+    },
+    "architecture": {
+      "runButton": "RN'den bilet aç",
+      "placeholder": "Köprü sözleşmesini izlemek için bir host eylemi tetikleyin →",
+      "step1": "RN: hostActions.openTicket({ id: 'ITEM-4821' })",
+      "step2": "Sözleşme kontrolü: eylem kayıtlı, payload şema v3 ile uyumlu",
+      "step3": "Native host (Swift/Kotlin): TicketRouter.open('ITEM-4821')",
+      "step4": "Host { ok: true } döner — RN alan durumuna dokunulmadı",
+      "step5": "✓ Sınırı yalnızca sözleşme geçti"
+    },
+    "auth": {
+      "runButton": "Giriş yap (PKCE)",
+      "placeholder": "PKCE değişimini izlemek için giriş akışını çalıştırın →",
+      "step1": "Uygulama: code_verifier üret, code_challenge türet (S256)",
+      "step2": "Sistem tarayıcısını aç: /authorize?response_type=code&code_challenge=…",
+      "step3": "Kullanıcı kimlik sağlayıcıda giriş yapar, ?code=… ile uygulamaya yönlendirme",
+      "step4": "POST /token code + code_verifier ile → access, refresh, id_token",
+      "step5": "✓ Refresh token Keychain'de saklandı, access token bellekte tutuldu"
+    },
+    "rails": {
+      "runButton": "GET /api/v1/tickets",
+      "placeholder": "Rails istek döngüsünü izlemek için isteği gönderin →",
+      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
+      "step2": "before_action: authenticate! bearer token'ı doğrular",
+      "step3": "Strong params: page, per_page, status filtrelenir ve doğrulanır",
+      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 sorgu, N+1 yok",
+      "step5": "✓ 200 OK — serializer yalnızca ekranın render ettiği alanları döner"
+    },
+    "accounting": {
+      "runButton": "Fatura #1042'yi kaydet",
+      "placeholder": "Yevmiye kaydının dengelendiğini görmek için faturayı kaydedin →",
+      "step1": "Fatura #1042: 1.000,00 + %14 KDV = 1.140,00 (114000 alt birim olarak saklanır)",
+      "step2": "Borç Alıcılar 1.140,00",
+      "step3": "Alacak Satış Gelirleri 1.000,00",
+      "step4": "Alacak Ödenecek KDV 140,00",
+      "step5": "✓ Borç 1.140,00 = Alacak 1.140,00 — yevmiye kaydı dengeli"
+    },
+    "whitelabel": {
+      "placeholder": "Build yapılandırmasını izlemek için bir marka seçin →",
+      "step1": "Build flavor seç: {{brand}}",
+      "step2": "Marka yapılandırmasını yükle — renkler, logo, API URL'si, feature flag'ler",
+      "step3": "Theme token'larını ve feature flag'leri uygulama kökünde enjekte et",
+      "step4": "Aynı ekranlar, aynı bileşenler, markaya özel görünüm",
+      "step5": "✓ Tek kod tabanı, bir mağaza girişi daha"
     }
   },
   "hero": {
-    "eyebrow": "Kıdemli Yazılım Mühendisi · Çekirdekte React Native · 10. Ramazan Şehri, Mısır",
+    "eyebrow": "Kıdemli Yazılım Mühendisi · Mobil Mimari · Çekirdekte React Native · 10. Ramazan Şehri, Mısır",
     "h1Line1": "JavaScript'in native koda",
     "h1Pre": "dokunduğu katmanı ",
     "h1Accent": "kuruyorum",
-    "tagline": "Kurumsal SaaS (inşaat), e-ticaret ve lojistik alanlarında üretim React Native uygulamalar geliştirmiş <0>5 yılı</0> da içeren, toplam <0>6 yıllık</0> yazılım mühendisliği deneyimine sahip kıdemli yazılım mühendisiyim. Temel React Native'in ötesinde, <0>native iOS ve Android entegrasyonu</0> konusunda uygulamalı uzmanlık getiriyorum — Swift/Kotlin, özel native modüller, sürümlenmiş native binary'ler ve gömülü RN host mimarileri. Performans optimizasyonu, <0>New Architecture</0> benimsenmesi ve kurumsal uygulamalarda benimsenen modüler container desenleri mimarisi dahil kod tabanı standardizasyonunda uzmanım. Uzun vadeli hedefim bir <0>Team Lead</0> rolüne büyümek olan, yüksek etkili ve test destekli mobil çözümler sunuyorum.",
+    "tagline": "<0>7+ yıllık</0> deneyime sahip, bunun <0>5+ yılını</0> kurumsal SaaS (inşaat), e-ticaret ve lojistik alanlarında üretim React Native uygulamaları geliştirerek geçirmiş kıdemli yazılım mühendisiyim. Çalışmam giderek <0>mimari seviyesinde</0> yoğunlaşıyor: React Native ile native host uygulamalar arasındaki modül sınırları, native köprü sözleşmeleri, durum ve veri mimarisi, offline-first senkronizasyon, performans, güvenlik ve release pipeline'ları. Temel React Native'in ötesinde, <0>native iOS ve Android entegrasyonu</0> konusunda uygulamalı uzmanlık getiriyorum — Swift/Kotlin, özel native modüller, sürümlenmiş native binary'ler ve gömülü RN host mimarileri — ayrıca mobil uygulamaların arkasında Node.js backend çalışması; araç setimde Ruby on Rails ve SQL de var. Yönetim Bilişim Sistemleri geçmişim ve muhasebe zihniyetim, iş problemlerini yapılandırılmış, sürdürülebilir çözümlere nasıl dönüştürdüğümü şekillendiriyor. Performans optimizasyonu, <0>New Architecture</0> benimsenmesi ve kod tabanı standardizasyonunda uzmanım ve bir <0>Mobile Architect</0> ve Team Lead rolüne büyümeyi hedefliyorum.",
     "ctaPrimary": "Canlı gör",
     "ctaSecondary": "İletişime geç",
     "stackLabel": "Nerede çalışıyorum",
@@ -364,6 +428,16 @@
         "name": "AI ile Pair Programming",
         "detail": "Claude Code günlük iş akışına entegre edildi — scaffolding, refactor, test üretimi — sprint döngülerinde özellik teslimatını ~%25-30 hızlandırdı",
         "tag": "Claude Code · Cursor AI · GitHub Copilot"
+      },
+      {
+        "name": "Modül sınırı ve köprü sözleşmeleri",
+        "detail": "Native host uygulamalarla sürümlenmiş bir binary sınırı ve host eylemleri için tipli bir köprü sözleşmesi — RN ile native arasında yalnızca sözleşme geçer",
+        "tag": "modül sınırı · köprü sözleşmesi · host uygulama"
+      },
+      {
+        "name": "Backend-for-Frontend API katmanı",
+        "detail": "Mobil uygulamaların arkasında uygulamaya dönük Node.js endpoint'leri — OAuth2/OIDC auth, SQL, ekran başına şekillendirilmiş yanıtlar",
+        "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
     ]
   },
@@ -377,7 +451,8 @@
       "geetClient": "Mağazalar, paketler ve talep üzerine kurye istekleri için tüketici teslimat uygulaması.",
       "geetProvider": "Teslimat tekliflerini, rotaları ve sipariş devrini yönetmek için sağlayıcı tarafı uygulaması.",
       "flow": "Günlük operasyonel verimliliği artırmak için oluşturulmuş envanter yönetim uygulaması.",
-      "sanabel": "Kullanıcıları desteğe ihtiyaç duyan topluluk yardım girişimleriyle dijital olarak buluşturur."
+      "sanabel": "Kullanıcıları desteğe ihtiyaç duyan topluluk yardım girişimleriyle dijital olarak buluşturur.",
+      "dahab": "Suudi Arabistan'daki çok şubeli bir altın dükkânının finansal ERP'sinin optimizasyonu — C#, DevExpress, WinForms ve Microsoft SQL Server."
     }
   },
   "demos": {
@@ -406,18 +481,24 @@
       "nodeapi": "Node.js API",
       "reactweb": "React ve Next.js",
       "security": "Güvenlik ve Kriptografi",
-      "bff": "Mobile BFF"
+      "bff": "Mobile BFF",
+      "architecture": "Mobil Mimari",
+      "auth": "OAuth2 ve OIDC",
+      "rails": "Ruby on Rails",
+      "accounting": "Muhasebe Zihniyeti",
+      "whitelabel": "Çok Markalı Uygulamalar"
     }
   },
   "experience": {
     "heading": "Deneyim",
-    "subheading": "Mobil, e-ticaret, lojistik ve kurumsal masaüstü sistemlerinde altı yıl.",
+    "subheading": "Mobil, web, backend, e-ticaret, lojistik ve kurumsal masaüstü sistemlerde yedi yılı aşkın deneyim.",
     "jobs": [
       {
         "role": "Kıdemli React Native Mühendisi — PlanRadar",
         "period": "Eyl 2024 — Devam ediyor",
         "meta": "Uzaktan (Viyana, Avusturya) · İnşaat ve gayrimenkul SaaS'ı",
         "bullets": [
+          "React Native katmanının mimari kararlarına ortak sahiplik: native host uygulamalarla modül sınırı (native ekiplerin Node ya da Yarn'a ihtiyaç duymaması için sürümlenmiş XCFramework ve AAR paketi), host eylemleri için native köprü sözleşmesi, alan bazlı durum sınırları (RootContext'in alan bağlamlarına bölünmesi) ve artık modal ve navigasyonda kullanılan yeniden kullanılabilir bir container deseni.",
           "React Native'in sürümlenmiş bir native binary (XCFramework + AAR) olarak paketlenmesinin mimarisinde ortak rol aldı, native ekipler için Node/Yarn araç zinciri gereksinimini ortadan kaldırdı.",
           "React Native 0.85'e platform göçünü yönetti, Hermes ve New Architecture'ı (TurboModules/Fabric) etkinleştirdi.",
           "Katmanlı bir container deseni kurdu — ekranlar → HOC'lar → hook'lar/helper'lar — modaller ve navigasyonda standart olarak benimsendi, geçişler Animated API ile.",
@@ -430,35 +511,54 @@
         ]
       },
       {
-        "role": "React Native Geliştiricisi — Index Group",
-        "period": "Kas 2021 — Ağu 2024",
+        "role": "Yazılım Mühendisi (React Native ve Web) — Index Group",
+        "period": "Ağu 2021 — Ağu 2024",
         "meta": "Ofiste (İsmailia, Mısır) · E-ticaret ve lojistik",
         "bullets": [
           "Veri çekme stratejilerini optimize ederek yoğun yük altında API yanıt sürelerini %40 azalttı.",
           "Kod bakım süresini %30 azaltan modüler bir klasör yapısı tasarladı.",
           "Üretim uygulamalarında push bildirimleri, deep linking, Universal Links ve sohbet işlevselliğini entegre etti; veri ve durum için React Query, Redux Toolkit ve React Navigation, animasyon için Reanimated, OTA teslimatı için CodePush kullanarak.",
-          "Figma tasarımlarını teknik spesifikasyonlara çevirmek için ürün ve tasarım ekipleriyle yakın çalıştı, sprint planlamasında uygulama kısıtlarını belirtti."
+          "Figma tasarımlarını teknik spesifikasyonlara çevirmek için ürün ve tasarım ekipleriyle yakın çalıştı, sprint planlamasında uygulama kısıtlarını belirtti.",
+          "TypeScript ile React ve Next.js'te web özellikleri geliştirdim: yeniden kullanılabilir bileşenler ve hook'lar, React Query ve Redux Toolkit ile durum ve veri çekme, responsive düzenler ve REST API entegrasyonu; ekiple Git pull request'leri üzerinden gözden geçirildi.",
+          "Mobil uygulamaların arkasındaki Node.js backend'inde (backend-for-frontend tarzı bir API katmanı) hataları düzelttim ve uygulamaya dönük endpoint'ler ekledim; çoğunlukla SQL sorgularının dahil olduğu yerlerde.",
+          "OAuth2 ve OIDC ile kimlik doğrulama ve yetkilendirme uyguladım; güvenli token yönetimi ve kimlik doğrulamalı API istekleri dahil.",
+          "Çok markalı ve white-label uygulamalar üzerinde çalıştım: aynı uygulama yapısı, birkaç Index uygulaması boyunca marka başına yeniden kullanıldı ve yapılandırıldı.",
+          "CodePush ile havadan JavaScript güncellemeleri yayınladım ve Agile sprint'lerde mağazalar üzerinden sürüm çıkardım."
         ]
       },
       {
         "role": "Windows Uygulama Geliştiricisi — Micro Arabs",
-        "period": "Ağu 2020 — Kas 2021",
+        "period": "Ağu 2019 — Kas 2021",
         "meta": "Uzaktan (Irak) · Kurumsal masaüstü sistemleri",
         "bullets": [
           "C#, WinForms ve DevExpress ile kurumsal masaüstü uygulamaları geliştirdi.",
           "SQL Server sorgularını optimize etti ve RestSharp ile Twilio üzerinden gerçek zamanlı iletişim entegre etti.",
           "Bir finansal muhasebe sistemi tasarladı, müşterinin iş ihtiyaçlarını temel operasyonel sorunları çözen bir çözüme dönüştürdü.",
-          "İş süreçlerini analiz etti ve birden fazla şubede satış noktası, envanter kontrolü ve depo yönetimi için ERP modülleri tasarladı."
+          "İş süreçlerini analiz etti ve birden fazla şubede satış noktası, envanter kontrolü ve depo yönetimi için ERP modülleri tasarladı.",
+          "Müşteri ve paydaşlardan gereksinimleri topladım, bunları sistem spesifikasyonları ve iş akışları olarak belgeledim ve geliştirmeden önce her modülün arkasındaki SQL Server veritabanı tasarımını yapılandırdım.",
+          "Daha hızlı hata ayıklama için test prosedürleri oluşturdum; kullanıcı arayüzü render hızını iyileştirmeye odaklandım."
         ]
       }
-    ]
+    ],
+    "education": {
+      "heading": "Eğitim",
+      "degree": "Yönetim Bilişim Sistemleri Lisans Derecesi (MIS)",
+      "school": "Future Academy, Higher Future Institute for Specialized Technological Studies — Kahire, Mısır"
+    }
   },
   "skills": {
     "heading": "Yetenekler",
     "subheading": "Günlük olarak kullandıklarım.",
     "groups": [
       {
+        "title": "Mobil Mimari",
+        "desc": "Çalışmam giderek mimari seviyesinde yoğunlaşıyor — React Native ile native host uygulamalar arasındaki modül sınırları, native köprü sözleşmeleri, durum ve veri mimarisi, offline-first senkronizasyon, performans, güvenlik ve release pipeline'ları. Hedef: Mobile Architect."
+      },
+      {
         "title": "Temel Framework & Diller"
+      },
+      {
+        "title": "Web ve Front-End"
       },
       {
         "title": "New Architecture & Native"
@@ -477,6 +577,10 @@
       },
       {
         "title": "Veri & Gerçek Zamanlı"
+      },
+      {
+        "title": "Backend ve Veritabanları",
+        "desc": "Index mobil uygulamalarının arkasında backend-for-frontend tarzı Node.js endpoint'leri ve SQL düzeltmeleri; Ruby on Rails, SQL Server ve C# araç setini tamamlar."
       },
       {
         "title": "Depolama & Güvenlik"
@@ -504,6 +608,10 @@
         "desc": "MIS geçmişim mühendisliğe yaklaşımımı şekillendiriyor — gereksinim toplama, iş süreci haritalama ve iş ihtiyaçlarını teknik spesifikasyonlara çevirme; Micro Arabs'taki ERP ve finansal sistem tasarımında da görüldüğü gibi."
       },
       {
+        "title": "Finans ve Muhasebe Sistemleri",
+        "desc": "Finansal muhasebe ve ERP sistemleri kurmaktan (Micro Arabs, Dahab) gelen bir muhasebe zihniyeti: dengeli defterler, kesin para aritmetiği ve müşterinin iş ihtiyaçlarını temel operasyonel sorunlarını çözen çözümlere dönüştürme."
+      },
+      {
         "title": "Teknik Geçmiş",
         "desc": "Mobile geçmeden önce Micro Arabs'ta edinilen kurumsal masaüstü yazılım deneyimi — C# ve WinForms üzerine kurulu kurumsal iş uygulamaları."
       },
@@ -519,7 +627,7 @@
   },
   "contact": {
     "heading": "Birlikte bir şeyler inşa edelim.",
-    "subheading": "Kıdemli React Native rollerine açığım — uzaktan, 10. Ramazan Şehri merkezli veya taşınmaya açık.",
+    "subheading": "Kıdemli yazılım mühendisliği rollerine açığım — mobil (React Native), web, backend, mobil mimari ve takım liderliği — uzaktan, 10. Ramazan Şehri merkezli veya taşınmaya hazır.",
     "resumeLabel": "Özgeçmişim ↗",
     "footnote": "Tarafımdan tasarlandı ve geliştirildi — React, TypeScript, sade CSS, Vercel'de yayınlandı. Şablon kullanılmadı.",
     "formHeading": "Mesaj gönder",

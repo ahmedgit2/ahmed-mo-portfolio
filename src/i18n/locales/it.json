@@ -105,6 +105,26 @@
     "bff": {
       "desc": "Il client mobile non parla mai direttamente con i servizi — un Mobile BFF si frappone, modella ogni risposta su ciò di cui lo schermo ha davvero bisogno e riduce i round trip. Sotto: cinque chiamate separate condensate in un'unica risposta BFF, e come segnala un aggiornamento obbligatorio.",
       "note": "// Il BFF gestisce anche il versioning — un client obsoleto riceve un flag minSupportedVersion prima di ricevere qualsiasi dato."
+    },
+    "architecture": {
+      "desc": "Nel mio ruolo attuale il livello RN gira dentro app host native iOS e Android, e sono co-responsabile di quel confine: un binario versionato, un contratto di bridge tipizzato per le azioni dell'host e stato per dominio invece di un unico RootContext. Avvia un'azione host qui sotto.",
+      "note": "// Solo il contratto attraversa il confine — RN non accede mai agli interni dell'host, né l'host allo stato RN."
+    },
+    "auth": {
+      "desc": "L'autenticazione in Index Group usava OAuth2 e OIDC con gestione sicura dei token. Authorization Code con PKCE è il flusso che le app mobili dovrebbero usare: nessun client secret nell'app, e un codice rubato è inutile senza il verifier. Esegui il flusso qui sotto.",
+      "note": "// Il refresh token va solo nel Keychain/Keystore — l'access token resta in memoria."
+    },
+    "rails": {
+      "desc": "Ruby on Rails fa parte del mio toolkit backend accanto a Node.js — nessuna app Rails in produzione ancora rilasciata, quindi ecco come costruirei un endpoint mobile: convenzioni di routing e params, query ActiveRecord senza N+1 e un serializer modellato sulla schermata.",
+      "note": "// includes(:assignee) trasforma 1 + N query in 2 — la differenza tra una lista veloce e una lenta."
+    },
+    "accounting": {
+      "desc": "Dal sistema di contabilità finanziaria e dall'ERP di gioielleria d'oro che ho costruito in C# e SQL Server: ogni transazione è una scrittura in partita doppia bilanciata e il denaro è in unità minori intere esatte, mai float. Registra una fattura qui sotto.",
+      "note": "// L'invariante dare = avere vive nel database e nel codice — un bug non può sbilanciare i libri in silenzio."
+    },
+    "whitelabel": {
+      "desc": "Diverse app Index condividevano un'unica struttura, configurata per brand — colori, logo, URL base dell'API e feature flag provengono da una config di brand, non da codice forkato. Scegli un brand qui sotto.",
+      "note": "// Un nuovo brand è un file di config e asset dello store — non un nuovo codebase."
     }
   },
   "demoUI": {
@@ -308,14 +328,58 @@
       "step3": "Header di risposta: X-Min-Supported-Version: 4.2.0",
       "step4": "La build client 4.1.0 è sotto il minimo → aggiornamento obbligatorio",
       "step5": "✓ Un solo round trip, già modellato per questa schermata"
+    },
+    "architecture": {
+      "runButton": "Apri ticket da RN",
+      "placeholder": "Avvia un'azione host per tracciare il contratto del bridge →",
+      "step1": "RN: hostActions.openTicket({ id: 'ITEM-4821' })",
+      "step2": "Verifica del contratto: azione registrata, payload conforme allo schema v3",
+      "step3": "Host nativo (Swift/Kotlin): TicketRouter.open('ITEM-4821')",
+      "step4": "L'host restituisce { ok: true } — stato di dominio RN intatto",
+      "step5": "✓ Solo il contratto ha attraversato il confine"
+    },
+    "auth": {
+      "runButton": "Accedi (PKCE)",
+      "placeholder": "Esegui il flusso di accesso per tracciare lo scambio PKCE →",
+      "step1": "App: genera code_verifier, deriva code_challenge (S256)",
+      "step2": "Apre il browser di sistema: /authorize?response_type=code&code_challenge=…",
+      "step3": "L'utente accede presso l'identity provider, redirect all'app con ?code=…",
+      "step4": "POST /token con code + code_verifier → access, refresh, id_token",
+      "step5": "✓ Refresh token salvato nel Keychain, access token tenuto in memoria"
+    },
+    "rails": {
+      "runButton": "GET /api/v1/tickets",
+      "placeholder": "Invia la richiesta per tracciare il ciclo di richiesta Rails →",
+      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
+      "step2": "before_action: authenticate! verifica il bearer token",
+      "step3": "Strong params: page, per_page, status filtrati e validati",
+      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 query, nessun N+1",
+      "step5": "✓ 200 OK — il serializer restituisce solo i campi che la schermata mostra"
+    },
+    "accounting": {
+      "runButton": "Registra fattura #1042",
+      "placeholder": "Registra la fattura per vedere la scrittura bilanciarsi →",
+      "step1": "Fattura #1042: 1.000,00 + 14% IVA = 1.140,00 (salvato come 114000 unità minori)",
+      "step2": "Dare Crediti verso clienti 1.140,00",
+      "step3": "Avere Ricavi di vendita 1.000,00",
+      "step4": "Avere IVA a debito 140,00",
+      "step5": "✓ Dare 1.140,00 = Avere 1.140,00 — scrittura bilanciata"
+    },
+    "whitelabel": {
+      "placeholder": "Scegli un brand per tracciare la configurazione della build →",
+      "step1": "Seleziona build flavor: {{brand}}",
+      "step2": "Carica config del brand — colori, logo, URL API, feature flag",
+      "step3": "Inietta theme token e feature flag alla radice dell'app",
+      "step4": "Stesse schermate, stessi componenti, look specifico del brand",
+      "step5": "✓ Un solo codebase, una scheda store in più"
     }
   },
   "hero": {
-    "eyebrow": "Ingegnere del Software Senior · React Native al centro · Decima di Ramadan, Egitto",
+    "eyebrow": "Ingegnere del Software Senior · Architettura mobile · React Native al centro · Decima di Ramadan, Egitto",
     "h1Line1": "Costruisco lo strato in cui",
     "h1Pre": "JavaScript incontra il ",
     "h1Accent": "nativo",
-    "tagline": "Ingegnere del software senior con <0>6 anni</0> di esperienza nell'ingegneria del software, di cui <0>5 anni</0> nello sviluppo di applicazioni React Native in produzione per SaaS enterprise (edilizia), e-commerce e logistica. Oltre a React Native, porto competenza pratica nell'<0>integrazione nativa iOS e Android</0> — Swift/Kotlin, moduli nativi personalizzati, binari nativi versionati e architetture host RN incorporate. Mi specializzo nell'ottimizzazione delle performance, nell'adozione della <0>New Architecture</0> e nella standardizzazione del codebase, inclusa l'architettura di pattern container modulari adottati in applicazioni enterprise. Fornisco soluzioni mobili ad alto impatto e testate, con l'ambizione a lungo termine di crescere verso un ruolo di <0>Team Lead</0>.",
+    "tagline": "Software Engineer senior con <0>oltre 7 anni</0> di esperienza, di cui <0>oltre 5 anni</0> nello sviluppo di applicazioni React Native in produzione per SaaS enterprise (edilizia), e-commerce e logistica. Il mio lavoro si colloca sempre più a <0>livello architetturale</0>: confini di modulo tra React Native e app host native, contratti del bridge nativo, architettura di stato e dati, sincronizzazione offline-first, performance, sicurezza e pipeline di release. Oltre a React Native, porto competenza pratica nell'<0>integrazione nativa iOS e Android</0> — Swift/Kotlin, moduli nativi personalizzati, binari nativi versionati e architetture host RN incorporate — più backend in Node.js dietro le app mobili, con Ruby on Rails e SQL nel mio toolkit. Il mio background in Management Information Systems e la mentalità contabile guidano il modo in cui trasformo i problemi di business in soluzioni strutturate e manutenibili. Mi specializzo in ottimizzazione delle performance, adozione della <0>New Architecture</0> e standardizzazione del codebase, e punto a crescere verso un ruolo di <0>Mobile Architect</0> e Team Lead.",
     "ctaPrimary": "Guardalo in azione",
     "ctaSecondary": "Contattami",
     "stackLabel": "Dove lavoro",
@@ -364,6 +428,16 @@
         "name": "Pair programming con IA",
         "detail": "Claude Code integrato nel flusso di lavoro quotidiano — scaffolding, refactoring, generazione di test — ha accelerato la consegna delle feature di circa il 25-30% nei cicli di sprint",
         "tag": "Claude Code · Cursor AI · GitHub Copilot"
+      },
+      {
+        "name": "Confine di modulo e contratti di bridge",
+        "detail": "Un confine binario versionato con le app host native e un contratto di bridge tipizzato per le azioni dell'host — solo il contratto attraversa tra RN e nativo",
+        "tag": "confine di modulo · contratto di bridge · app host"
+      },
+      {
+        "name": "Livello API Backend-for-Frontend",
+        "detail": "Endpoint Node.js orientati all'app dietro le app mobili — auth OAuth2/OIDC, SQL, risposte modellate per schermata",
+        "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
     ]
   },
@@ -377,7 +451,8 @@
       "geetClient": "App di consegna per consumatori: negozi, pacchi e richieste di corriere on-demand.",
       "geetProvider": "App lato fornitore per gestire offerte di consegna, percorsi e consegna ordini.",
       "flow": "App di gestione inventario creata per migliorare l'efficienza operativa quotidiana.",
-      "sanabel": "Collega gli utenti a iniziative di beneficenza comunitarie che necessitano di supporto."
+      "sanabel": "Collega gli utenti a iniziative di beneficenza comunitarie che necessitano di supporto.",
+      "dahab": "Ottimizzazione dell'ERP finanziario di una gioielleria d'oro multi-filiale in Arabia Saudita — C#, DevExpress, WinForms e Microsoft SQL Server."
     }
   },
   "demos": {
@@ -406,18 +481,24 @@
       "nodeapi": "API Node.js",
       "reactweb": "React e Next.js",
       "security": "Sicurezza e crittografia",
-      "bff": "Mobile BFF"
+      "bff": "Mobile BFF",
+      "architecture": "Architettura mobile",
+      "auth": "OAuth2 e OIDC",
+      "rails": "Ruby on Rails",
+      "accounting": "Mentalità contabile",
+      "whitelabel": "App multi-brand"
     }
   },
   "experience": {
     "heading": "Esperienza",
-    "subheading": "Sei anni tra mobile, e-commerce, logistica e sistemi desktop enterprise.",
+    "subheading": "Oltre sette anni tra mobile, web, backend, e-commerce, logistica e sistemi desktop enterprise.",
     "jobs": [
       {
         "role": "Senior React Native Engineer — PlanRadar",
         "period": "Set 2024 — Presente",
         "meta": "Remoto (Vienna, Austria) · SaaS edilizia e immobiliare",
         "bullets": [
+          "Co-responsabile delle decisioni architetturali del livello React Native: il confine di modulo con le app host native (un pacchetto XCFramework e AAR versionato, così i team nativi non hanno bisogno di Node né Yarn), il contratto del bridge nativo per le azioni dell'host, i confini di stato per dominio (RootContext suddiviso in contesti di dominio) e un pattern container riutilizzabile ora usato per modali e navigazione.",
           "Co-architetto del packaging di React Native come binario nativo versionato (XCFramework + AAR), eliminando la necessità della toolchain Node/Yarn per i team nativi.",
           "Ha guidato la migrazione della piattaforma a React Native 0.85, abilitando Hermes e la New Architecture (TurboModules/Fabric).",
           "Ha stabilito un pattern di container a livelli — schermate → HOC → hook/helper — adottato come standard tra modali e navigazione, con Animated API per le transizioni.",
@@ -430,35 +511,54 @@
         ]
       },
       {
-        "role": "React Native Developer — Index Group",
-        "period": "Nov 2021 — Ago 2024",
+        "role": "Software Engineer (React Native e Web) — Index Group",
+        "period": "Ago 2021 — Ago 2024",
         "meta": "In sede (Ismailia, Egitto) · E-commerce e logistica",
         "bullets": [
           "Ridotti i tempi di risposta API del 40% sotto carichi elevati ottimizzando le strategie di fetching dei dati.",
           "Progettata una struttura di cartelle modulare che ha ridotto il tempo di manutenzione del codice del 30%.",
           "Integrate notifiche push, deep linking, Universal Links e funzionalità di chat in app di produzione, usando React Query, Redux Toolkit e React Navigation per dati e stato, Reanimated per le animazioni, e CodePush per la distribuzione OTA.",
-          "Collaborato a stretto contatto con i team di prodotto e design per tradurre i design Figma in specifiche tecniche, segnalando vincoli implementativi durante lo sprint planning."
+          "Collaborato a stretto contatto con i team di prodotto e design per tradurre i design Figma in specifiche tecniche, segnalando vincoli implementativi durante lo sprint planning.",
+          "Sviluppato funzionalità web in React e Next.js con TypeScript: componenti e hook riutilizzabili, stato e recupero dati con React Query e Redux Toolkit, layout responsive e integrazione di API REST, revisionate tramite pull request Git con il team.",
+          "Corretto bug e aggiunto endpoint orientati all'app nel backend Node.js dietro le app mobili (un livello API in stile backend-for-frontend), soprattutto dove erano coinvolte query SQL.",
+          "Implementato autenticazione e autorizzazione con OAuth2 e OIDC, inclusa la gestione sicura dei token e le richieste API autenticate.",
+          "Lavorato su app multi-brand e white-label: la stessa struttura di app veniva riutilizzata e configurata per brand su diverse app Index.",
+          "Rilasciato aggiornamenti JavaScript over the air con CodePush e pubblicato sugli store in sprint Agile."
         ]
       },
       {
         "role": "Windows Application Developer — Micro Arabs",
-        "period": "Ago 2020 — Nov 2021",
+        "period": "Ago 2019 — Nov 2021",
         "meta": "Remoto (Iraq) · Sistemi desktop enterprise",
         "bullets": [
           "Sviluppate applicazioni desktop enterprise con C#, WinForms e DevExpress.",
           "Ottimizzate query SQL Server e integrata comunicazione in tempo reale via RestSharp e Twilio.",
           "Progettato un sistema di contabilità finanziaria, traducendo le esigenze di business del cliente in una soluzione per problemi operativi centrali.",
-          "Analizzati i flussi di lavoro aziendali e progettati moduli ERP per punto vendita, controllo dell'inventario e gestione del magazzino su più filiali."
+          "Analizzati i flussi di lavoro aziendali e progettati moduli ERP per punto vendita, controllo dell'inventario e gestione del magazzino su più filiali.",
+          "Raccolto requisiti da clienti e stakeholder, documentandoli come specifiche di sistema e flussi di lavoro, e strutturato il design del database SQL Server dietro ogni modulo prima dello sviluppo.",
+          "Costruito procedure di test per un debug più rapido, con attenzione al miglioramento della velocità di rendering dell'interfaccia."
         ]
       }
-    ]
+    ],
+    "education": {
+      "heading": "Istruzione",
+      "degree": "Laurea in Sistemi Informativi Gestionali (MIS)",
+      "school": "Future Academy, Higher Future Institute for Specialized Technological Studies — Il Cairo, Egitto"
+    }
   },
   "skills": {
     "heading": "Competenze",
     "subheading": "Ciò che uso ogni giorno.",
     "groups": [
       {
+        "title": "Architettura mobile",
+        "desc": "Il mio lavoro si colloca sempre più a livello architetturale — confini di modulo tra React Native e app host native, contratti del bridge nativo, architettura di stato e dati, sincronizzazione offline-first, performance, sicurezza e pipeline di release. Obiettivo: Mobile Architect."
+      },
+      {
         "title": "Framework principale e linguaggi"
+      },
+      {
+        "title": "Web & Front-End"
       },
       {
         "title": "New Architecture e nativo"
@@ -477,6 +577,10 @@
       },
       {
         "title": "Dati e tempo reale"
+      },
+      {
+        "title": "Backend e database",
+        "desc": "Endpoint Node.js in stile backend-for-frontend e correzioni SQL dietro le app mobili Index; Ruby on Rails, SQL Server e C# completano il toolkit."
       },
       {
         "title": "Storage e sicurezza"
@@ -504,6 +608,10 @@
         "desc": "Il mio background in MIS plasma il mio approccio all'ingegneria — raccolta requisiti, mappatura dei processi di business, e traduzione delle esigenze di business in specifiche tecniche, come dimostrato nella progettazione di sistemi ERP e finanziari presso Micro Arabs."
       },
       {
+        "title": "Sistemi finanziari e contabili",
+        "desc": "Mentalità contabile derivata dalla costruzione di sistemi di contabilità finanziaria ed ERP (Micro Arabs, Dahab): libri mastri bilanciati, aritmetica monetaria esatta e traduzione dei bisogni di business del cliente in soluzioni che affrontano i suoi problemi operativi centrali."
+      },
+      {
         "title": "Background tecnico",
         "desc": "Esperienza precedente in software desktop enterprise presso Micro Arabs, prima di passare al mobile — applicazioni gestionali aziendali costruite con C# e WinForms."
       },
@@ -519,7 +627,7 @@
   },
   "contact": {
     "heading": "Costruiamo qualcosa.",
-    "subheading": "Aperto a ruoli React Native senior — remoto, con base a Decima di Ramadan, o disponibile a trasferirmi.",
+    "subheading": "Aperto a ruoli senior di software engineering — mobile (React Native), web, backend, architettura mobile e team lead — da remoto, basato a 10th of Ramadan City, o disponibile al trasferimento.",
     "resumeLabel": "Il mio CV ↗",
     "footnote": "Progettato e costruito da me — React, TypeScript, CSS puro, distribuito su Vercel. Nessun template.",
     "formHeading": "Invia un messaggio",
