@@ -1,16 +1,79 @@
-nav {
+nav.topnav {
   position: sticky; top: 0; z-index: 50;
   background: rgba(18, 25, 26, 0.88); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 28px; }
+nav.topnav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; }
 .brand { font-family: var(--mono); font-size: 14px; }
 .brand span { color: var(--copper); }
-.nav-right { display: flex; align-items: center; gap: 24px; }
-nav .links { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; }
-nav .links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-nav .links a:hover { color: var(--paper); }
-nav .links a.active { color: var(--copper); }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+nav .links { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13.5px; }
+nav .links a {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 6px;
+  color: #C3CCC9; text-decoration: none; transition: color 0.2s, background 0.2s;
+}
+nav .links a:hover { color: var(--paper); background: var(--panel); }
+nav .links a.active { color: var(--copper); background: rgba(198, 119, 61, 0.08); }
+
+/* Count badge — "Demos 28" reads as substance, "Demos" alone reads as filler */
+.nav-count {
+  font-size: 10.5px; font-weight: 600; line-height: 1; padding: 3px 6px; border-radius: 10px;
+  background: var(--panel-2); color: var(--copper); border: 1px solid var(--line);
+}
+nav .links a.active .nav-count { border-color: var(--copper-dim); }
+
+/* Pulsing "live" dot on Demos */
+.live-dot {
+  position: relative; width: 7px; height: 7px; border-radius: 50%; background: #5FBF7F; flex-shrink: 0;
+}
+.live-dot::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: #5FBF7F;
+  animation: live-pulse 1.8s ease-out infinite;
+}
+@keyframes live-pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.8); opacity: 0; } }
+
+/* Contact as the one button-shaped item — the obvious next step */
+nav .links a.nav-cta { border: 1px solid var(--copper-dim); color: var(--copper); margin-left: 8px; }
+nav .links a.nav-cta:hover, nav .links a.nav-cta.active { background: var(--copper); color: var(--ink); border-color: var(--copper); }
+
+/* Mobile bottom tab bar — hidden on desktop */
+nav.tabbar { display: none; }
+
+@media (max-width: 860px) {
+  nav .links { font-size: 12.5px; gap: 2px; }
+  nav .links a { padding: 7px 8px; }
+}
+
+@media (max-width: 720px) {
+  nav.topnav .wrap { padding: 12px 18px; }
+  nav.topnav .links { display: none; }
+
+  nav.tabbar {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 55;
+    background: rgba(18, 25, 26, 0.94); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .tab {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px;
+    color: var(--muted); text-decoration: none; min-width: 0; border-radius: 8px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab.active { color: var(--copper); }
+  .tab.active .tab-icon { background: rgba(198, 119, 61, 0.12); }
+  .tab-icon { position: relative; display: grid; place-items: center; width: 44px; height: 28px; border-radius: 14px; transition: background 0.2s; }
+  .tab-badge {
+    position: absolute; top: -4px; right: 0; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px;
+    background: var(--copper); color: var(--ink); font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+    display: grid; place-items: center; border: 2px solid var(--ink);
+  }
+  .tab-label {
+    font-family: var(--sans); font-size: 10.5px; line-height: 1.2; max-width: 100%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}
 
 /* Language switcher — globe icon + name, dropdown with a checkmark on the active language */
 .lang-switcher { position: relative; }
@@ -37,14 +100,11 @@ nav .links a.active { color: var(--copper); }
 .lang-switcher-option.active { color: var(--copper); font-weight: 600; }
 .lang-switcher-check { width: 16px; flex-shrink: 0; color: var(--copper); font-size: 12px; }
 
-@media (max-width: 640px) {
-  nav .wrap { padding: 14px 18px; }
-  nav .links { gap: 16px; font-size: 12px; }
-  .nav-right { gap: 14px; }
-}
 
 /* RTL — mirror the few rows where direction actually matters */
 [dir="rtl"] .lang-switcher-menu { right: auto; left: 0; }
 [dir="rtl"] .job li::before { content: '←'; left: auto; right: 0; }
 [dir="rtl"] .job li { padding-left: 0; padding-right: 20px; }
 [dir="rtl"] .eyebrow::before { margin-right: 0; }
+[dir="rtl"] nav .links a.nav-cta { margin-left: 0; margin-right: 8px; }
+[dir="rtl"] .tab-badge { right: auto; left: 0; }

@@ -21,7 +21,10 @@ export function useReveal<T extends HTMLElement>() {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -80px 0px' },
+      // Threshold must stay 0: a ratio is measured against the element's own
+      // height, so a page taller than the screen (Skills) never reaches it
+      // on open and stays blank until scrolled.
+      { threshold: 0, rootMargin: '0px 0px -80px 0px' },
     );
 
     observer.observe(el);

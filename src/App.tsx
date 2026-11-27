@@ -8,6 +8,7 @@ import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import NextSection from './components/NextSection';
 
 // Routed page content doesn't auto-scroll to the top like a fresh page load
 // would — without this, navigating from the bottom of one page lands you
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <NextSection />
       </main>
       <Footer />
     </>

@@ -34,6 +34,7 @@
 }
 
 .tab-panel {
+  scroll-margin-top: 80px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 28px;
   display: flex; flex-direction: column; overflow-y: auto;
   min-height: 420px; /* fallback when the panel isn't in a stretched grid row (mobile) */

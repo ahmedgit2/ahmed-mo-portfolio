@@ -5,7 +5,8 @@
     "experience": "Erfahrung",
     "contact": "Kontakt",
     "home": "Startseite",
-    "skills": "Fähigkeiten"
+    "skills": "Fähigkeiten",
+    "next": "Weiter"
   },
   "common": {
     "old": "Alt",
@@ -439,7 +440,9 @@
         "detail": "App-nahe Node.js-Endpunkte hinter den mobilen Apps — OAuth2/OIDC-Auth, SQL, pro Screen zugeschnittene Antworten",
         "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
-    ]
+    ],
+    "readMore": "Mehr lesen",
+    "readLess": "Weniger anzeigen"
   },
   "work": {
     "heading": "Veröffentlichte Apps",
@@ -656,5 +659,11 @@
       "responsive": "Eine React-Native-Codebasis, responsiv auf Handy und Tablet.",
       "chefRulerMenu": "Chef Ruler — Anbieter: Gerichtfotos für die Speisen, die ein Koch auf seiner Speisekarte listet."
     }
+  },
+  "home": {
+    "tryHeading": "Direkt hier ausprobieren",
+    "trySub": "Eine von {{count}} interaktiven Live-Demos — kein Screenshot.",
+    "moreDemos": "weitere Live-Demos",
+    "phoneAria": "Seitenbereiche als App-Symbole"
   }
 }

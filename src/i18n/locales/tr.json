@@ -5,7 +5,8 @@
     "experience": "Deneyim",
     "contact": "İletişim",
     "home": "Ana Sayfa",
-    "skills": "Yetenekler"
+    "skills": "Yetenekler",
+    "next": "Sonraki"
   },
   "common": {
     "old": "Eski",
@@ -439,7 +440,9 @@
         "detail": "Mobil uygulamaların arkasında uygulamaya dönük Node.js endpoint'leri — OAuth2/OIDC auth, SQL, ekran başına şekillendirilmiş yanıtlar",
         "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
-    ]
+    ],
+    "readMore": "Devamını oku",
+    "readLess": "Daha az göster"
   },
   "work": {
     "heading": "Yayınlanan Uygulamalar",
@@ -656,5 +659,11 @@
       "responsive": "Tek bir React Native kod tabanı, telefon ve tablette tam uyumlu.",
       "chefRulerMenu": "Chef Ruler — Sağlayıcı: bir şefin menüsünde listelediği yemeklerin fotoğrafları."
     }
+  },
+  "home": {
+    "tryHeading": "Hemen burada deneyin",
+    "trySub": "{{count}} canlı, etkileşimli demodan biri — ekran görüntüsü değil.",
+    "moreDemos": "canlı demo daha",
+    "phoneAria": "Uygulama simgeleri olarak site bölümleri"
   }
 }

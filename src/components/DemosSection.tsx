@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useReveal } from '../hooks/useReveal';
 import { DEMO_IDS, type DemoId } from '../sharedComponents/registry';
@@ -66,7 +67,13 @@ const DESKTOP_BREAKPOINT = 820; // matches .demos-layout single-column breakpoin
 
 export default function DemosSection() {
   const { t } = useTranslation();
-  const [activeId, setActiveId] = useState<DemoId>(DEMO_IDS[0]);
+  // ?demo=<id> deep-links straight to one demo (used by the home page's
+  // architecture cards); clicking in the sidebar keeps the URL in sync.
+  const [params, setParams] = useSearchParams();
+  const fromUrl = params.get('demo');
+  const activeId: DemoId = (DEMO_IDS as readonly string[]).includes(fromUrl ?? '') ? (fromUrl as DemoId) : DEMO_IDS[0];
+  const setActiveId = (id: DemoId) => setParams({ demo: id }, { replace: true });
+  const panelRef = useRef<HTMLDivElement>(null);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const [panelHeight, setPanelHeight] = useState<number | undefined>(undefined);
   const ActiveDemo = DEMO_COMPONENTS[activeId];
@@ -96,6 +103,15 @@ export default function DemosSection() {
     };
   }, []);
 
+  // Arriving via a deep link on mobile: the sidebar stacks above the panel,
+  // so scroll the chosen demo into view instead of leaving it below the fold.
+  useEffect(() => {
+    if (fromUrl && window.innerWidth < DESKTOP_BREAKPOINT) {
+      setTimeout(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section id="demos">
       <div className={'wrap reveal' + (visible ? ' visible' : '')} ref={revealRef}>
@@ -119,7 +135,7 @@ export default function DemosSection() {
             ))}
           </div>
 
-          <div className="tab-panel active" style={panelHeight ? { height: panelHeight } : undefined}>
+          <div className="tab-panel active" ref={panelRef} style={panelHeight ? { height: panelHeight } : undefined}>
             <ActiveDemo />
           </div>
         </div>

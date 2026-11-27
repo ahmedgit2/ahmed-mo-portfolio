@@ -5,7 +5,8 @@
     "experience": "Experiență",
     "contact": "Contact",
     "home": "Acasă",
-    "skills": "Competențe"
+    "skills": "Competențe",
+    "next": "Următorul"
   },
   "common": {
     "old": "Vechi",
@@ -439,7 +440,9 @@
         "detail": "Endpoint-uri Node.js orientate spre aplicație în spatele aplicațiilor mobile — auth OAuth2/OIDC, SQL, răspunsuri modelate pe ecran",
         "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
-    ]
+    ],
+    "readMore": "Citește mai mult",
+    "readLess": "Arată mai puțin"
   },
   "work": {
     "heading": "Aplicații lansate",
@@ -656,5 +659,11 @@
       "responsive": "O singură bază de cod React Native, responsivă pe telefon și tabletă.",
       "chefRulerMenu": "Chef Ruler — Furnizor: fotografii cu preparatele pe care un bucătar le listează în meniu."
     }
+  },
+  "home": {
+    "tryHeading": "Încearcă-l chiar aici",
+    "trySub": "Unul dintre cele {{count}} demo-uri interactive live — nu o captură de ecran.",
+    "moreDemos": "alte demo-uri live",
+    "phoneAria": "Secțiunile site-ului ca pictograme de aplicații"
   }
 }

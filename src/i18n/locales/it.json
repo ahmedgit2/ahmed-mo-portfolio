@@ -5,7 +5,8 @@
     "experience": "Esperienza",
     "contact": "Contatti",
     "home": "Home",
-    "skills": "Competenze"
+    "skills": "Competenze",
+    "next": "Avanti"
   },
   "common": {
     "old": "Vecchio",
@@ -439,7 +440,9 @@
         "detail": "Endpoint Node.js orientati all'app dietro le app mobili — auth OAuth2/OIDC, SQL, risposte modellate per schermata",
         "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
-    ]
+    ],
+    "readMore": "Leggi di più",
+    "readLess": "Mostra meno"
   },
   "work": {
     "heading": "App pubblicate",
@@ -656,5 +659,11 @@
       "responsive": "Un'unica codebase React Native, responsive su telefono e tablet.",
       "chefRulerMenu": "Chef Ruler — Fornitore: foto dei piatti che uno chef inserisce nel proprio menu."
     }
+  },
+  "home": {
+    "tryHeading": "Provalo proprio qui",
+    "trySub": "Una delle {{count}} demo interattive dal vivo — non uno screenshot.",
+    "moreDemos": "altre demo dal vivo",
+    "phoneAria": "Sezioni del sito come icone di app"
   }
 }

@@ -5,7 +5,8 @@
     "experience": "Erfarenhet",
     "contact": "Kontakt",
     "home": "Hem",
-    "skills": "Kompetenser"
+    "skills": "Kompetenser",
+    "next": "Nästa"
   },
   "common": {
     "old": "Gammal",
@@ -439,7 +440,9 @@
         "detail": "Appvända Node.js-endpoints bakom mobilapparna — OAuth2/OIDC-auth, SQL, svar formade per skärm",
         "tag": "Node.js · BFF · OAuth2/OIDC · SQL"
       }
-    ]
+    ],
+    "readMore": "Läs mer",
+    "readLess": "Visa mindre"
   },
   "work": {
     "heading": "Levererade appar",
@@ -656,5 +659,11 @@
       "responsive": "En React Native-kodbas, responsiv på både telefon och surfplatta.",
       "chefRulerMenu": "Chef Ruler — Leverantör: bilder på rätterna en kock listar i sin meny."
     }
+  },
+  "home": {
+    "tryHeading": "Testa direkt här",
+    "trySub": "En av {{count}} interaktiva livedemos — ingen skärmdump.",
+    "moreDemos": "livedemos till",
+    "phoneAria": "Webbplatsens delar som appikoner"
   }
 }

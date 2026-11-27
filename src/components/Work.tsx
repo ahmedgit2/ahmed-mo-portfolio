@@ -71,6 +71,10 @@ const PROJECTS: Project[] = [
   },
 ];
 
+// Apps that are live on a store right now — drives the count badge in the nav,
+// the bottom tab bar and the home-screen phone, so it never drifts from the cards.
+export const SHIPPED_APP_COUNT = PROJECTS.filter((p) => p.playStore || p.appStore).length;
+
 export default function Work() {
   const { t } = useTranslation();
   const { ref, visible } = useReveal<HTMLDivElement>();
