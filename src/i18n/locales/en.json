@@ -12,7 +12,9 @@
     "old": "Old",
     "new": "New",
     "live": "Live",
-    "code": "Code"
+    "code": "Code",
+    "loadError": "This page failed to load — usually because the site was just updated.",
+    "reload": "Reload"
   },
   "demoText": {
     "list": {

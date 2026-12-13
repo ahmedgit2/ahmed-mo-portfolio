@@ -71,3 +71,6 @@ h2 { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-tra
 .page-loader { display: flex; align-items: flex-start; justify-content: center; padding-top: 72px; }
 .page-loader-bar { width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--copper), transparent); background-size: 200% 100%; animation: loader-sweep 1s linear infinite; }
 @keyframes loader-sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ErrorBoundary fallback */
+.crash { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 28px; text-align: center; color: var(--muted); }
