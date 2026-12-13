@@ -11,3 +11,6 @@
 .card-icon { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); object-fit: cover; flex-shrink: 0; }
 
 .card-icon-fallback { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; color: var(--copper); background: var(--panel-2); }
+.card-links { flex-wrap: wrap; }
+.card-links .card-case { font-weight: 600; color: var(--paper); border-bottom: 1px dashed var(--copper-dim); }
+.card-links .card-case:hover { color: var(--copper); border-bottom-color: var(--copper); }

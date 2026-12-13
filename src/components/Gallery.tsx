@@ -1,33 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useReveal } from '../hooks/useReveal';
-
-type Shot = { base: string; key: string };
-
-// Each image has an Arabic original (the real marketing render, on-image
-// text included) and a same-layout twin per other locale with only that
-// on-image text redrawn in that language — screenshots, photos, and layout
-// are identical, only the overlay headline/caption text changes.
-const LOCALIZED_LANGS = ['en', 'de', 'fr', 'es', 'it', 'pt', 'ro', 'tr', 'ru', 'sv'];
-const SHOTS: Shot[] = [
-  { base: 'chef-ruler-client', key: 'chefRulerClient' },
-  { base: 'chef-ruler-provider', key: 'chefRulerProvider' },
-  { base: 'chef-ruler-menu', key: 'chefRulerMenu' },
-  { base: 'geet-client', key: 'geetClient' },
-  { base: 'geet-provider', key: 'geetProvider' },
-  { base: 'flow-dashboard', key: 'flowDashboard' },
-  { base: 'flow-ledger', key: 'flowLedger' },
-  { base: 'responsive', key: 'responsive' },
-];
+import { SHOTS, shotSrc } from '../data/gallery';
 
 export default function Gallery() {
   const { t, i18n } = useTranslation();
   const { ref, visible } = useReveal<HTMLDivElement>();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const lang = LOCALIZED_LANGS.includes(i18n.language) ? i18n.language : 'en';
-  const isArabic = i18n.language === 'ar';
-  const srcFor = (base: string) => `/images/gallery/${base}${isArabic ? '' : `-${lang}`}.jpg`;
+  const srcFor = (base: string) => shotSrc(base, i18n.language);
 
   const open = openIndex !== null ? SHOTS[openIndex] : null;
 

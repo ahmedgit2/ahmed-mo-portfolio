@@ -2,17 +2,27 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
+import type { BackendModule, ResourceKey } from 'i18next';
 import en from './locales/en.json';
-import ar from './locales/ar.json';
-import de from './locales/de.json';
-import fr from './locales/fr.json';
-import es from './locales/es.json';
-import it from './locales/it.json';
-import pt from './locales/pt.json';
-import ro from './locales/ro.json';
-import tr from './locales/tr.json';
-import ru from './locales/ru.json';
-import sv from './locales/sv.json';
+
+// English ships in the main bundle (it's also the fallback). The other ten
+// languages are separate chunks fetched only when chosen or detected, so a
+// visitor downloads one ~30 KB locale instead of all eleven.
+const LOCALE_LOADERS = import.meta.glob<{ default: ResourceKey }>(['./locales/*.json', '!./locales/en.json']);
+
+const lazyLocales: BackendModule = {
+  type: 'backend',
+  init() {},
+  read(language, _namespace, callback) {
+    if (language === 'en') return callback(null, en);
+    const load = LOCALE_LOADERS[`./locales/${language}.json`];
+    if (!load) return callback(null, {});
+    load().then(
+      (mod) => callback(null, mod.default),
+      (err) => callback(err, null),
+    );
+  },
+};
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English', dir: 'ltr' },
@@ -30,26 +40,18 @@ export const SUPPORTED_LANGUAGES = [
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]['code'];
 
-i18next
+/** Resolves once the detected language's strings are loaded — render after it. */
+export const i18nReady = i18next
+  .use(lazyLocales)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: {
-      en: { translation: en },
-      ar: { translation: ar },
-      de: { translation: de },
-      fr: { translation: fr },
-      es: { translation: es },
-      it: { translation: it },
-      pt: { translation: pt },
-      ro: { translation: ro },
-      tr: { translation: tr },
-      ru: { translation: ru },
-      sv: { translation: sv },
-    },
+    resources: { en: { translation: en } },
+    partialBundledLanguages: true,
     fallbackLng: 'en',
     supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
     interpolation: { escapeValue: false },
+    react: { useSuspense: false },
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],

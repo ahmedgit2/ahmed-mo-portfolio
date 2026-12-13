@@ -442,7 +442,25 @@
       }
     ],
     "readMore": "Read more",
-    "readLess": "Show less"
+    "readLess": "Show less",
+    "stats": [
+      {
+        "value": "7+",
+        "label": "years in software"
+      },
+      {
+        "value": "5+",
+        "label": "years shipping React Native"
+      },
+      {
+        "value": "{{apps}}",
+        "label": "apps live on the stores"
+      },
+      {
+        "value": "3,500+",
+        "label": "tests guarding CI"
+      }
+    ]
   },
   "work": {
     "heading": "Shipped Apps",
@@ -456,7 +474,8 @@
       "flow": "Inventory management app built to improve day-to-day operational efficiency.",
       "sanabel": "Connects users with community charitable initiatives in need of support.",
       "dahab": "Optimization of the financial ERP of a multi-branch gold shop in Saudi Arabia — C#, DevExpress, WinForms and Microsoft SQL Server."
-    }
+    },
+    "caseStudy": "Case study"
   },
   "demos": {
     "heading": "Skill Demos",
@@ -490,7 +509,17 @@
       "rails": "Ruby on Rails",
       "accounting": "Accounting Mindset",
       "whitelabel": "Multi-Brand Apps"
-    }
+    },
+    "tracks": {
+      "mobile": "Mobile craft",
+      "data": "Data layer",
+      "architecture": "Architecture & security",
+      "backend": "Backend & web",
+      "delivery": "Delivery & quality"
+    },
+    "pickerLabel": "Demo",
+    "prev": "Previous demo",
+    "next": "Next demo"
   },
   "experience": {
     "heading": "Experience",
@@ -665,5 +694,245 @@
     "trySub": "One of {{count}} live, interactive demos — not a screenshot.",
     "moreDemos": "more live demos",
     "phoneAria": "Site sections as app icons"
+  },
+  "caseStudy": {
+    "eyebrow": "Case study",
+    "back": "All apps",
+    "problem": "Problem",
+    "decision": "Decision",
+    "outcome": "Outcome",
+    "seeDemo": "See it live",
+    "related": "Related demos",
+    "planradar": {
+      "title": "Shipping React Native as a native binary",
+      "summary": "PlanRadar is a construction & real-estate SaaS whose iOS and Android apps are native hosts with a React Native module inside. My work sits on that boundary: how RN is packaged, how it talks to the host, how its state is split, and how the largest module stays fast.",
+      "meta": [
+        {
+          "label": "Role",
+          "value": "Senior React Native Engineer"
+        },
+        {
+          "label": "Period",
+          "value": "Sept 2024 — present"
+        },
+        {
+          "label": "Setup",
+          "value": "Remote, Vienna-based team"
+        },
+        {
+          "label": "Stack",
+          "value": "React Native 0.85 · Hermes · TurboModules/Fabric · Swift · Kotlin · MMKV · WebSockets · JSON:API · GitLab CI"
+        }
+      ],
+      "numbers": [
+        {
+          "value": "1,500+",
+          "label": "commits"
+        },
+        {
+          "value": "200+",
+          "label": "tickets"
+        },
+        {
+          "value": "3,500+",
+          "label": "tests in GitLab CI/CD"
+        },
+        {
+          "value": "O(n²) → O(1)",
+          "label": "hot render path"
+        }
+      ],
+      "sections": [
+        {
+          "title": "A module boundary native teams can consume",
+          "problem": "The RN layer lives inside native iOS/Android host apps. Building it from source forced every native engineer to install and maintain the Node/Yarn toolchain.",
+          "decision": "Package the React Native layer as a versioned native binary — an XCFramework for iOS and an AAR for Android — and define a native bridge contract for the actions the host triggers.",
+          "outcome": "Native teams integrate RN like any other versioned dependency, with no Node or Yarn on their machines, and the host↔RN surface is an explicit contract instead of ad-hoc calls."
+        },
+        {
+          "title": "Moving the platform to the New Architecture",
+          "problem": "The bridge serialized every JS↔native call asynchronously, and the app was behind on React Native versions.",
+          "decision": "Lead the migration to React Native 0.85 with Hermes and the New Architecture (TurboModules and Fabric).",
+          "outcome": "Synchronous JS↔native calls without bridge serialization, and a current platform for the rest of the roadmap."
+        },
+        {
+          "title": "State and persistence with clear boundaries",
+          "problem": "One monolithic RootContext held state for unrelated domains, and persistence ran on AsyncStorage.",
+          "decision": "Split RootContext into domain-specific contexts and move persistence from AsyncStorage to MMKV; standardize screens → HOCs → hooks/helpers as the container pattern for modals and navigation.",
+          "outcome": "Each domain owns its state, updates stay inside the domain that changed, and the container pattern became the team standard."
+        },
+        {
+          "title": "Keeping the largest module fast",
+          "problem": "The DMS module — offline-first and real-time over WebSockets and JSON:API — is the product's largest, highest-traffic surface (files, folders, bulk actions, approvals), and it had a rendering bottleneck.",
+          "decision": "Refactor the module and replace an O(n²) re-render path with an O(1) lookup.",
+          "outcome": "The critical rendering bottleneck was removed from the surface users spend the most time in."
+        },
+        {
+          "title": "An in-app AI assistant",
+          "problem": "Users needed answers grounded in their own tickets and documents, inside the app.",
+          "decision": "Stream staged responses (thinking → response) over WebSockets, inject ticket and document context, track AI-index status, gate by usage tier with an upgrade flow, and let answers trigger native-bridge actions.",
+          "outcome": "An assistant that works with the user's project data and hands off to native navigation and filters."
+        }
+      ]
+    },
+    "screens": "Screens",
+    "howItWorks": "How it works",
+    "decisions": "Decisions",
+    "getIt": "Get the app",
+    "indexShared": {
+      "title": "Engineering across the Index Group apps",
+      "note": "From my time at Index Group (2021–2024). This work spanned several of the company's apps, this one included — it isn't specific to it.",
+      "items": [
+        "Push notifications, deep linking, Universal Links and in-app chat",
+        "React Query, Redux Toolkit and React Navigation for data and state; Reanimated for animation",
+        "Over-the-air JavaScript updates with CodePush; store releases in Agile sprints",
+        "OAuth2 / OIDC sign-in with secure token handling",
+        "One white-label app structure, configured per brand",
+        "App-facing endpoints in the Node.js backend-for-frontend",
+        "API response times cut 40% under heavy data loads through a better fetching strategy"
+      ]
+    },
+    "chef-ruler": {
+      "title": "A two-sided marketplace for home-cooked meals",
+      "summary": "Chef Ruler connects customers with local home chefs through two apps: a customer app to find chefs and order their dishes, and a chef app where cooks run their menu, their orders and their customer conversations.",
+      "meta": [
+        {
+          "label": "Built at",
+          "value": "Index Group"
+        },
+        {
+          "label": "Apps",
+          "value": "Customer + Chef"
+        },
+        {
+          "label": "Platforms",
+          "value": "iOS & Android (customer) · Android (chef)"
+        }
+      ],
+      "flows": [
+        {
+          "title": "Customer app",
+          "steps": [
+            "Set a delivery address, then browse offers and categories — sandwiches, barbecue, main dishes",
+            "Open a chef's profile: rating, city, delivery service and the meals they cook",
+            "Pick dishes and quantities and place the order"
+          ]
+        },
+        {
+          "title": "Chef app",
+          "steps": [
+            "Switch availability on to start receiving orders",
+            "Accept or reject orders and move them through pending → in progress → completed",
+            "Chat with the customer about each order",
+            "List dishes with photos on the menu",
+            "Follow sales over time and the delivered vs. cancelled split"
+          ]
+        }
+      ]
+    },
+    "geet": {
+      "title": "On-demand delivery where couriers compete with offers",
+      "summary": "Geet is a delivery platform for stores, packages and courier requests. Instead of a fixed price, the customer posts a request and couriers send offers; the customer picks one and follows the order to the door. A second app serves the couriers.",
+      "meta": [
+        {
+          "label": "Apps",
+          "value": "Customer + Courier"
+        },
+        {
+          "label": "Platforms",
+          "value": "iOS & Android"
+        },
+        {
+          "label": "Market",
+          "value": "Saudi Arabia"
+        }
+      ],
+      "flows": [
+        {
+          "title": "Customer app",
+          "steps": [
+            "Post a request: pickup point, drop-off point, details, a coupon and the expected cost range",
+            "Receive offers from couriers and compare price, rating and distance",
+            "Follow each stage — courier on the way, picked up, delivered — then rate the courier"
+          ]
+        },
+        {
+          "title": "Courier app",
+          "steps": [
+            "Sign up with ID, driving licence and vehicle documents and photos",
+            "See active and finished orders, each with its pickup and drop-off",
+            "Chat with the customer inside the order; the accepted offer shows delivery cost, tax and total"
+          ]
+        }
+      ]
+    },
+    "flow": {
+      "title": "Sales, stock and customer accounts in one app",
+      "summary": "Flow is a sales and accounts app for multi-branch businesses: invoices, stock, customers and suppliers in one place, with customer balances that update as invoices and payments come in — in more than one currency.",
+      "meta": [
+        {
+          "label": "Built at",
+          "value": "Index Group"
+        },
+        {
+          "label": "Platforms",
+          "value": "iOS & Android"
+        },
+        {
+          "label": "Domain",
+          "value": "Retail sales & accounting"
+        }
+      ],
+      "flows": [
+        {
+          "title": "Run the business",
+          "steps": [
+            "A dashboard for sales, purchases, customers, suppliers, items and branches",
+            "First-run setup: branches, warehouses, users, items and suppliers",
+            "Define the currencies the business trades in"
+          ]
+        },
+        {
+          "title": "Sell and get paid",
+          "steps": [
+            "Sales invoices with barcode item lookup, tax and discount",
+            "Customer balances, including a secondary currency, with the due invoices behind them",
+            "Receive or pay from the same screen, plus a full account statement per customer"
+          ]
+        }
+      ]
+    },
+    "dahab": {
+      "title": "Optimizing a multi-branch gold shop's financial ERP",
+      "summary": "Dahab is the financial ERP of a multi-branch gold shop in Saudi Arabia — a C# WinForms desktop system on SQL Server. My work was optimizing it, using the accounting rules I apply to every financial system I build.",
+      "meta": [
+        {
+          "label": "Type",
+          "value": "Desktop ERP"
+        },
+        {
+          "label": "Business",
+          "value": "Multi-branch gold shop, Saudi Arabia"
+        },
+        {
+          "label": "Stack",
+          "value": "C# · DevExpress · WinForms · Microsoft SQL Server"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Books that always balance",
+          "problem": "With several branches posting sales, purchases and payments, the books have to reconcile — every transaction must land in the ledgers consistently.",
+          "decision": "Record every transaction as a balanced double-entry journal: debits always equal credits.",
+          "outcome": "The ledgers reconcile by construction, entry by entry."
+        },
+        {
+          "title": "Exact money",
+          "problem": "Floating-point money accumulates rounding errors across invoices, ledgers and reports.",
+          "decision": "Store and compute money as exact integer minor units — never floats.",
+          "outcome": "Totals match to the last unit wherever they appear."
+        }
+      ]
+    }
   }
 }

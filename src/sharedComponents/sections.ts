@@ -1,5 +1,5 @@
 import { DEMO_IDS } from './registry';
-import { SHIPPED_APP_COUNT } from '../components/Work';
+import { SHIPPED_APP_COUNT } from '../data/projects';
 
 export type SectionKey = 'work' | 'demos' | 'experience' | 'skills' | 'contact';
 

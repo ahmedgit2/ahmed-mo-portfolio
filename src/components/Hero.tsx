@@ -5,8 +5,10 @@ import { useReveal } from '../hooks/useReveal';
 import { trackNav } from '../sharedComponents/trackNav';
 import type { DemoId } from '../sharedComponents/registry';
 import HomePhone from './HomePhone';
+import { SHIPPED_APP_COUNT } from '../data/projects';
 
 type Layer = { name: string; detail: string; tag: string };
+type Stat = { value: string; label: string };
 
 // hero.layers index → the live demo that proves it (same order in every
 // locale). null = no dedicated demo, links to Skills instead.
@@ -57,6 +59,16 @@ export default function Hero() {
               {t('hero.ctaPrimary')}
             </Link>
             <Link className="btn btn-ghost" to="/contact" onClick={() => trackNav('/contact', 'hero')}>{t('hero.ctaSecondary')}</Link>
+          </div>
+
+          {/* The CV's headline numbers, readable in three seconds — the bio above stays collapsed */}
+          <div className="stats hero-stats">
+            {(t('hero.stats', { returnObjects: true, apps: SHIPPED_APP_COUNT }) as Stat[]).map((s) => (
+              <div className="stat" key={s.label}>
+                <span className="stat-value">{s.value}</span>
+                <span className="stat-label">{s.label}</span>
+              </div>
+            ))}
           </div>
         </div>
 

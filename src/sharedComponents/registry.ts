@@ -37,3 +37,40 @@ export const DEMO_IDS = [
 ] as const;
 
 export type DemoId = (typeof DEMO_IDS)[number];
+
+// Sidebar grouping. 28 demos in one flat list is hard to scan — grouping by
+// what a hiring manager is checking for (mobile craft, data layer,
+// architecture & security, backend/web, delivery) lets them jump to theirs.
+export const TRACKS = ['mobile', 'data', 'architecture', 'backend', 'delivery'] as const;
+export type Track = (typeof TRACKS)[number];
+
+export const DEMO_TRACK: Record<DemoId, Track> = {
+  gesture: 'mobile',
+  aiassistant: 'mobile',
+  list: 'mobile',
+  anim: 'mobile',
+  newarch: 'mobile',
+  deeplink: 'mobile',
+  ulink: 'mobile',
+  push: 'mobile',
+  i18n: 'mobile',
+  tv: 'mobile',
+  wearables: 'mobile',
+  sync: 'data',
+  storage: 'data',
+  firebase: 'data',
+  restapi: 'data',
+  architecture: 'architecture',
+  security: 'architecture',
+  auth: 'architecture',
+  bff: 'architecture',
+  whitelabel: 'architecture',
+  nodeapi: 'backend',
+  rails: 'backend',
+  accounting: 'backend',
+  reactweb: 'backend',
+  cicd: 'delivery',
+  release: 'delivery',
+  testing: 'delivery',
+  ota: 'delivery',
+};

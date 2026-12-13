@@ -66,3 +66,8 @@ h2 { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-tra
 @media (max-width: 640px) {
   .job-head { flex-direction: column; }
 }
+
+/* Lazy chunk placeholder — a thin copper bar, no spinner. */
+.page-loader { display: flex; align-items: flex-start; justify-content: center; padding-top: 72px; }
+.page-loader-bar { width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--copper), transparent); background-size: 200% 100%; animation: loader-sweep 1s linear infinite; }
+@keyframes loader-sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
