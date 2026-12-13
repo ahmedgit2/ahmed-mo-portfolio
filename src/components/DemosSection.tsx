@@ -32,6 +32,7 @@ const DEMO_COMPONENTS: Record<DemoId, ComponentType> = {
   ota: lazy(() => import('../demos/OtaDemo')),
   nodeapi: lazy(() => import('../demos/NodeApiDemo')),
   reactweb: lazy(() => import('../demos/ReactWebDemo')),
+  webperf: lazy(() => import('../demos/WebPerfDemo')),
   tv: lazy(() => import('../demos/TvDemo')),
   wearables: lazy(() => import('../demos/WearablesDemo')),
   aiassistant: lazy(() => import('../demos/AiAssistantDemo')),

@@ -14,3 +14,17 @@
 .card-links { flex-wrap: wrap; }
 .card-links .card-case { font-weight: 600; color: var(--paper); border-bottom: 1px dashed var(--copper-dim); }
 .card-links .card-case:hover { color: var(--copper); border-bottom-color: var(--copper); }
+.work-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: -8px 0 22px; }
+.work-filter-count { opacity: 0.65; margin-inline-start: 3px; }
+.card-platforms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.card-platform {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px;
+}
+.card-platform.web { color: var(--copper); border-color: var(--copper); }
+.card-thumb {
+  display: block; width: calc(100% + 44px); max-width: none; margin: -22px -22px 16px; height: 150px; border-radius: 4px 4px 0 0;
+  object-fit: cover; object-position: center 30%; border-bottom: 1px solid var(--line);
+}
+.card-role { font-size: 12.5px; color: var(--muted); border-inline-start: 2px solid var(--copper); padding-inline-start: 10px; margin: -4px 0 14px; line-height: 1.5; }
+.card-links:empty { display: none; }

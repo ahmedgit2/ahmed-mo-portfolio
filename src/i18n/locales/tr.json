@@ -115,10 +115,6 @@
       "desc": "Index Group'ta kimlik doğrulama, güvenli token yönetimiyle OAuth2 ve OIDC kullandı. PKCE'li Authorization Code, mobil uygulamaların kullanması gereken akıştır: uygulamada client secret yok ve çalınan bir code verifier olmadan işe yaramaz. Akışı aşağıda çalıştırın.",
       "note": "// Refresh token yalnızca Keychain/Keystore'a gider — access token bellekte kalır."
     },
-    "rails": {
-      "desc": "Ruby on Rails, Node.js'in yanında backend araç setimin parçası — henüz teslim edilmiş bir production Rails uygulaması yok, bu yüzden mobil odaklı bir endpoint'i şöyle kurardım: yönlendirme ve params kuralları, N+1 olmayan ActiveRecord sorguları ve ekrana göre şekillendirilmiş bir serializer.",
-      "note": "// includes(:assignee) 1 + N sorguyu 2'ye indirir — hızlı ve yavaş liste ekranı arasındaki fark."
-    },
     "accounting": {
       "desc": "C# ve SQL Server ile kurduğum finansal muhasebe sisteminden ve altın dükkânı ERP'sinden: her işlem dengeli bir çift taraflı yevmiye kaydıdır ve para kesin tamsayı alt birimlerdir, asla float değil. Aşağıda bir fatura kaydedin.",
       "note": "// Borç = alacak değişmezi hem veritabanında hem kodda yaşar — bir hata defterleri sessizce dengesizleştiremez."
@@ -348,15 +344,6 @@
       "step4": "POST /token code + code_verifier ile → access, refresh, id_token",
       "step5": "✓ Refresh token Keychain'de saklandı, access token bellekte tutuldu"
     },
-    "rails": {
-      "runButton": "GET /api/v1/tickets",
-      "placeholder": "Rails istek döngüsünü izlemek için isteği gönderin →",
-      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
-      "step2": "before_action: authenticate! bearer token'ı doğrular",
-      "step3": "Strong params: page, per_page, status filtrelenir ve doğrulanır",
-      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 sorgu, N+1 yok",
-      "step5": "✓ 200 OK — serializer yalnızca ekranın render ettiği alanları döner"
-    },
     "accounting": {
       "runButton": "Fatura #1042'yi kaydet",
       "placeholder": "Yevmiye kaydının dengelendiğini görmek için faturayı kaydedin →",
@@ -446,7 +433,6 @@
   },
   "work": {
     "heading": "Yayınlanan Uygulamalar",
-    "subheading": "10'dan fazla yayınlanan uygulamadan gösterilmeye en değer 7'si.",
     "projects": {
       "planradar": "İnşaat ve gayrimenkul SaaS'ı. Native iOS/Android host uygulamaları içine gömülü, sürümlenmiş binary olarak paketlenmiş RN modülü.",
       "chefRulerClient": "Kullanıcıları yerel şeflerin ev yemekleriyle buluşturan sipariş platformu.",
@@ -487,7 +473,6 @@
       "bff": "Mobile BFF",
       "architecture": "Mobil Mimari",
       "auth": "OAuth2 ve OIDC",
-      "rails": "Ruby on Rails",
       "accounting": "Muhasebe Zihniyeti",
       "whitelabel": "Çok Markalı Uygulamalar"
     }
@@ -621,10 +606,6 @@
       {
         "title": "Çoklu Cihaz Entegrasyonu",
         "desc": "Platform fork'ları (react-native-tvos), odak kontrolleri ve watchOS & Wear OS için native bridge / companion app mimarisi kullanarak React Native uygulamalarını Akıllı TV ve Giyilebilirlere genişletme konusunda rahat."
-      },
-      {
-        "title": "Ek",
-        "desc": "React Native geçmişim sayesinde React.js ve Next.js temellerine (bileşen mimarisi, sunucu taraflı render, hook'lar, durum yönetimi) aşinayım — web rollerine açığım. Bu portfolyonun kendisi React ile inşa edildi."
       }
     ]
   },

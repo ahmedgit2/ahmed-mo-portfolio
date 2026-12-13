@@ -117,10 +117,6 @@
       "desc": "Authentication at Index Group used OAuth2 and OIDC with secure token handling. Authorization Code with PKCE is the flow mobile apps should use: no client secret in the app, and a stolen code is useless without the verifier. Run the flow below.",
       "note": "// The refresh token goes to the Keychain/Keystore only — the access token stays in memory."
     },
-    "rails": {
-      "desc": "Ruby on Rails is part of my backend toolkit next to Node.js — no shipped production Rails app yet, so this is how I'd build a mobile-facing endpoint: conventions for routing and params, ActiveRecord queries without N+1, and a serializer shaped for the screen.",
-      "note": "// includes(:assignee) turns 1 + N queries into 2 — the difference between a fast list screen and a slow one."
-    },
     "accounting": {
       "desc": "From the financial accounting system and gold-shop ERP I built in C# and SQL Server: every transaction is a balanced double-entry journal and money is exact integer minor units, never floats. Post an invoice below.",
       "note": "// The debits-equal-credits invariant lives in the database and the code — a bug can't silently unbalance the books."
@@ -128,6 +124,14 @@
     "whitelabel": {
       "desc": "Several of the Index apps shared one app structure, configured per brand — colors, logo, API base URL and feature flags come from a brand config, not from forked code. Pick a brand below.",
       "note": "// A new brand is a config file and store assets — not a new codebase."
+    },
+    "rails": {
+      "desc": "Ruby on Rails: as a take-home exercise in a hiring process, I built a promo-code feature on a Rails API with a React Native client — percent and fixed codes, expiry, a kill switch, one code per order. That code stays private at the company's request, so this is a fresh rewrite of the same ideas. Apply a code, then check out.",
+      "note": "// Try it: apply TAKE5, switch it off as marketing, then check out — the locked checkout re-checks the code and rolls back instead of charging a discount that no longer exists."
+    },
+    "webperf": {
+      "desc": "This portfolio is my web showcase: React, Vite and TypeScript, 11 languages with RTL, per-route SEO and security headers on Vercel. The first load went from one 264 KB (gzip) bundle to about 105 KB by splitting every page, demo and language into on-demand chunks. Compare the two builds.",
+      "note": "// A deploy can break open tabs: their old chunks are gone. A real 404 for /assets plus a one-time reload keeps the page from going blank."
     }
   },
   "demoUI": {
@@ -350,15 +354,6 @@
       "step4": "POST /token with code + code_verifier → access, refresh, id_token",
       "step5": "✓ Refresh token stored in Keychain, access token kept in memory"
     },
-    "rails": {
-      "runButton": "GET /api/v1/tickets",
-      "placeholder": "Send the request to trace the Rails request cycle →",
-      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
-      "step2": "before_action: authenticate! verifies the bearer token",
-      "step3": "Strong params: page, per_page, status filtered and validated",
-      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 queries, no N+1",
-      "step5": "✓ 200 OK — serializer returns only the fields the screen renders"
-    },
     "accounting": {
       "runButton": "Post invoice #1042",
       "placeholder": "Post the invoice to see the journal entry balance →",
@@ -375,14 +370,55 @@
       "step3": "Inject theme tokens and feature flags at the app root",
       "step4": "Same screens, same components, brand-specific look",
       "step5": "✓ One codebase, one more store listing"
+    },
+    "rails": {
+      "item1": "Coffee beans × 2",
+      "item2": "Mug × 1",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "total": "Total",
+      "tryCode": "Try a code",
+      "inputPlaceholder": "Type a code",
+      "apply": "Apply",
+      "checkout": "Check out",
+      "remove": "Remove code",
+      "switchOff": "Marketing: switch this code off",
+      "placeholder": "Apply a code or check out →",
+      "replaced": "replaced {{code}}",
+      "switchedOff": "Marketing switched {{code}} off (active: false) — it's still on the cart",
+      "recheck": "re-check {{code}} inside the lock",
+      "noOrder": "no order created",
+      "orderCreated": "order #{{no}} created · total {{total}}",
+      "reasons": {
+        "unknown": "This code doesn't exist",
+        "expired": "This code has expired",
+        "inactive": "This code is no longer active"
+      }
+    },
+    "webperf": {
+      "build": "Build",
+      "before": "Before: one bundle",
+      "after": "After: split",
+      "switchArabic": "Switch to Arabic",
+      "firstVisit": "First visit to /work — JavaScript downloaded",
+      "onDemand": "on demand",
+      "total": "Total",
+      "alreadyIn": "Arabic was already inside the bundle — every visitor paid for it",
+      "deployButton": "Simulate a deploy while a tab is open",
+      "placeholder": "A new version ships while a visitor still has the old page open →",
+      "deploy1": "New build deployed — the old chunk names are gone",
+      "deploy2": "not index.html served as JavaScript",
+      "deploy3": "reload once (guarded for 10 s)",
+      "deploy4": "new index.html, new chunk names",
+      "deploy5": "The Demos page loads on the new build — no blank screen"
     }
   },
   "hero": {
-    "eyebrow": "Senior Software Engineer · Mobile Architecture · React Native Core · 10th of Ramadan, Egypt",
+    "eyebrow": "Senior Software Engineer · React Native & Mobile Architecture · 10th of Ramadan, Egypt",
     "h1Line1": "I build the layer where",
     "h1Pre": "JavaScript meets ",
     "h1Accent": "native",
-    "tagline": "Senior Software Engineer with <0>7+ years</0> of experience, including <0>5+ years</0> building production React Native applications across enterprise SaaS (construction), e-commerce and logistics. My work increasingly sits at the <0>architecture level</0>: module boundaries between React Native and native host apps, native bridge contracts, state and data architecture, offline-first sync, performance, security and release pipelines. Beyond core React Native, I bring hands-on expertise in <0>native iOS and Android integration</0> — Swift/Kotlin, custom native modules, versioned native binaries and embedded RN host architectures — plus backend work in Node.js behind mobile apps, with Ruby on Rails and SQL in my toolkit. My Management Information Systems background and accounting mindset shape how I turn business problems into structured, maintainable solutions. I specialize in performance optimization, <0>New Architecture</0> adoption and codebase standardization, and I'm looking to grow into a <0>Mobile Architect</0> and Team Lead role.",
+    "tagline": "Senior Software Engineer with <0>7+ years</0> of experience, including <0>5+ years</0> building production React Native applications across enterprise SaaS (construction), e-commerce and logistics. My work increasingly sits at the <0>architecture level</0>: module boundaries between React Native and native host apps, native bridge contracts, state and data architecture, offline-first sync, performance, security and release pipelines. Beyond core React Native, I bring hands-on expertise in <0>native iOS and Android integration</0> — Swift/Kotlin, custom native modules, versioned native binaries and embedded RN host architectures — plus UI and bug-fix work on React/Next.js web apps alongside the web team, and Node.js fixes behind the mobile apps, with Ruby on Rails and SQL in my toolkit. My Management Information Systems background and accounting mindset shape how I turn business problems into structured, maintainable solutions. I specialize in performance optimization, <0>New Architecture</0> adoption and codebase standardization, and I'm looking to grow into a <0>Mobile Architect</0> and Team Lead role.",
     "ctaPrimary": "See it in action",
     "ctaSecondary": "Get in touch",
     "stackLabel": "Where I work",
@@ -465,19 +501,41 @@
     ]
   },
   "work": {
-    "heading": "Shipped Apps",
-    "subheading": "7 of 10+ shipped — the ones most worth showing.",
+    "heading": "Projects",
+    "subheading": "Mobile, web and desktop products I've worked on — filter by platform.",
     "projects": {
       "planradar": "Construction & real-estate SaaS. RN module embedded inside native iOS/Android host apps, packaged as a versioned binary.",
       "chefRulerClient": "Ordering platform connecting users with home-cooked meals from local chefs.",
       "chefRulerProvider": "Provider-side counterpart for chefs to list meals, manage menus, and handle incoming orders.",
       "geetClient": "Consumer delivery app for stores, packages, and on-demand courier requests.",
       "geetProvider": "Provider-side app for managing delivery offers, routing, and order handoff.",
-      "flow": "Inventory management app built to improve day-to-day operational efficiency.",
-      "sanabel": "Connects users with community charitable initiatives in need of support.",
-      "dahab": "Financial ERP for a multi-branch gold shop in Saudi Arabia: gold types and conversion, the day's gold price, multiple currencies, a full chart of accounts, accounting invoices and returns — C#, DevExpress, WinForms, SQL Server."
+      "flow": "Cloud point-of-sale and accounting system: the web app at flow-pos.com plus the owner's mobile app. Multiple branches, currencies, cash boxes and warehouses; sales and purchase invoices, returns, stock counts, vouchers and customer/supplier statements.",
+      "sanabel": "Charity platform: a web portal where charities register the projects they run, and a mobile app to find and support them by category or city.",
+      "dahab": "Financial ERP for a multi-branch gold shop in Saudi Arabia: gold types and conversion, the day's gold price, multiple currencies, a full chart of accounts, accounting invoices and returns — C#, DevExpress, WinForms, SQL Server.",
+      "homeService": "Connects customers with technicians — cleaning, gardening, plumbing, electrical and appliance repair. Browse providers and their ratings, book a time, pay, and follow the job live.",
+      "share": "Lets people list things they can share — to sell, rent or swap — so unused items reach others for less than new."
     },
-    "caseStudy": "Case study"
+    "caseStudy": "Case study",
+    "filterLabel": "Filter by platform",
+    "filters": {
+      "all": "All",
+      "web": "Web",
+      "mobile": "Mobile",
+      "desktop": "Desktop"
+    },
+    "platforms": {
+      "web": "Web",
+      "mobile": "iOS & Android",
+      "desktop": "Desktop"
+    },
+    "thumbAlt": "{{name}} — web app screenshot",
+    "roleWeb": "My part: the mobile app. On the web side: UI and bug fixes, working with the web team in React/Next.js.",
+    "roles": {
+      "sanabel": "My part: the mobile app — improved its UI and added animations. On the web side: UI and bug fixes, working with the web team in React/Next.js.",
+      "scratch": "My part: built the mobile app from scratch, including the UI and its animations.",
+      "geetClient": "My part: the mobile app — moved an old codebase to modern code and upgraded its React Native version. On the web side: UI and bug fixes, working with the web team in React/Next.js.",
+      "geetProvider": "My part: moved an old codebase to modern code and upgraded its React Native version."
+    }
   },
   "demos": {
     "heading": "Skill Demos",
@@ -508,16 +566,18 @@
       "bff": "Mobile BFF",
       "architecture": "Mobile Architecture",
       "auth": "OAuth2 & OIDC",
-      "rails": "Ruby on Rails",
       "accounting": "Accounting Mindset",
-      "whitelabel": "Multi-Brand Apps"
+      "whitelabel": "Multi-Brand Apps",
+      "webperf": "Web performance (this site)",
+      "rails": "Ruby on Rails — promo codes"
     },
     "tracks": {
       "mobile": "Mobile craft",
       "data": "Data layer",
       "architecture": "Architecture & security",
-      "backend": "Backend & web",
-      "delivery": "Delivery & quality"
+      "delivery": "Delivery & quality",
+      "web": "Web",
+      "backend": "Backend & databases"
     },
     "pickerLabel": "Demo",
     "prev": "Previous demo",
@@ -614,7 +674,7 @@
       },
       {
         "title": "Backend & Databases",
-        "desc": "Backend-for-frontend style Node.js endpoints and SQL fixes behind the Index mobile apps; Ruby on Rails, SQL Server and C# round out the toolkit."
+        "desc": "Node.js behind the Index mobile apps (backend-for-frontend endpoints, SQL fixes) and a promo-code feature on a Rails API, built as a take-home exercise. Earlier: SQL Server database design for ERP and accounting systems."
       },
       {
         "title": "Storage & Security"
@@ -652,10 +712,6 @@
       {
         "title": "Multi-Device Integration",
         "desc": "Comfortable with expanding React Native applications to Smart TV and Wearables using platform forks (react-native-tvos), focus controls, and Native Bridge / Companion App architecture for watchOS & Wear OS."
-      },
-      {
-        "title": "Additional",
-        "desc": "Familiar with React.js and Next.js fundamentals (component architecture, server-side rendering, hooks, state management) through a React Native background — open to web roles. This portfolio itself is built with React."
       }
     ]
   },
@@ -679,7 +735,7 @@
   },
   "gallery": {
     "heading": "Gallery",
-    "subheading": "Screens from real, shipped apps — a closer look beyond the store listing.",
+    "subheading": "Screens from real apps — mobile and web — a closer look beyond the store listing.",
     "items": {
       "chefRulerClient": "Chef Ruler — Client: browse home chefs, order dishes, track delivery.",
       "chefRulerProvider": "Chef Ruler — Provider: manage incoming orders, chat with customers, track sales stats.",
@@ -688,7 +744,12 @@
       "flowDashboard": "Flow: home dashboard for purchases, sales, customers, and branches at a glance.",
       "flowLedger": "Flow: per-customer ledger and outstanding balances, tracked automatically.",
       "responsive": "One React Native codebase, responsive across phone and tablet.",
-      "chefRulerMenu": "Chef Ruler — Provider: dish photos for the meals a chef lists on their menu."
+      "chefRulerMenu": "Chef Ruler — Provider: dish photos for the meals a chef lists on their menu.",
+      "sanabelWebHome": "Sanabel — Web: home page with featured charity projects.",
+      "sanabelWebProjects": "Sanabel — Web: search and filter charity projects.",
+      "sanabelWebProject": "Sanabel — Web: project page with details, video, funding progress and bank accounts for donations.",
+      "sanabelWebCharity": "Sanabel — Web: a charity's profile — about, permit and contact details, and its projects.",
+      "sanabelWebReminders": "Sanabel — Web: reminder requests — who asked to be reminded about which project."
     }
   },
   "home": {
@@ -818,7 +879,11 @@
         },
         {
           "label": "Platforms",
-          "value": "iOS & Android (customer) · Android (chef)"
+          "value": "Web · iOS & Android (customer) · Android (chef)"
+        },
+        {
+          "label": "My part",
+          "value": "The mobile apps. On the web side: UI and bug fixes, working with the web team in React/Next.js."
         }
       ],
       "flows": [
@@ -862,11 +927,15 @@
         },
         {
           "label": "Platforms",
-          "value": "iOS & Android"
+          "value": "Web · iOS & Android"
         },
         {
           "label": "Market",
           "value": "Saudi Arabia"
+        },
+        {
+          "label": "My part",
+          "value": "Both mobile apps: moved an old codebase to modern code and upgraded the React Native version. On the web side: UI and bug fixes with the web team."
         }
       ],
       "flows": [
@@ -902,8 +971,8 @@
       }
     },
     "flow": {
-      "title": "Sales, stock and customer accounts in one app",
-      "summary": "Flow is a sales and accounts app for multi-branch businesses: invoices, stock, customers and suppliers in one place, with customer balances that update as invoices and payments come in — in more than one currency.",
+      "title": "Sales, stock and accounts — on the web and on the phone",
+      "summary": "Flow is a cloud sales and accounting system for businesses of any size: a web app at flow-pos.com for running the store, plus a mobile app for the owner to follow it from anywhere. Invoices, stock, customers, suppliers and cash boxes stay in one place, across branches and currencies.",
       "meta": [
         {
           "label": "Built at",
@@ -911,16 +980,31 @@
         },
         {
           "label": "Platforms",
-          "value": "iOS & Android"
+          "value": "Web · iOS & Android"
         },
         {
           "label": "Domain",
           "value": "Retail sales & accounting"
+        },
+        {
+          "label": "My part",
+          "value": "The owner's mobile app (iOS & Android). On the web app: UI and bug fixes with the web team."
         }
       ],
       "flows": [
         {
-          "title": "Run the business",
+          "title": "What the web system does (flow-pos.com)",
+          "steps": [
+            "Setup: branches, currencies, cash boxes, warehouses and users",
+            "Products with multiple units, a barcode per unit, stock per warehouse and low-stock alerts",
+            "Purchase invoices, supplier dues, stock counts and cash-box movement reports",
+            "Sales invoices by barcode or search — cash, credit or mixed — updating stock, the customer's balance and the cash box on save",
+            "Sales returns by whole invoice, single item or quantity, with a refund voucher",
+            "Expense types, receipt and payment vouchers, and customer and supplier statements"
+          ]
+        },
+        {
+          "title": "The owner's app: run the business",
           "steps": [
             "A dashboard for sales, purchases, customers, suppliers, items and branches",
             "First-run setup: branches, warehouses, users, items and suppliers",
@@ -928,7 +1012,7 @@
           ]
         },
         {
-          "title": "Sell and get paid",
+          "title": "The owner's app: sell and get paid",
           "steps": [
             "Sales invoices with barcode item lookup, tax and discount",
             "Customer balances, including a secondary currency, with the due invoices behind them",

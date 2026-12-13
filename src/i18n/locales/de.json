@@ -115,10 +115,6 @@
       "desc": "Die Authentifizierung bei Index Group nutzte OAuth2 und OIDC mit sicherer Token-Verwaltung. Authorization Code mit PKCE ist der Flow für mobile Apps: kein Client Secret in der App, und ein gestohlener Code ist ohne Verifier wertlos. Flow unten ausführen.",
       "note": "// Das Refresh-Token geht nur in Keychain/Keystore — das Access-Token bleibt im Speicher."
     },
-    "rails": {
-      "desc": "Ruby on Rails gehört neben Node.js zu meinem Backend-Werkzeugkasten — noch keine ausgelieferte Produktions-Rails-App, daher so würde ich einen mobilen Endpunkt bauen: Konventionen für Routing und Params, ActiveRecord-Abfragen ohne N+1 und ein auf den Screen zugeschnittener Serializer.",
-      "note": "// includes(:assignee) macht aus 1 + N Abfragen 2 — der Unterschied zwischen schneller und langsamer Listenansicht."
-    },
     "accounting": {
       "desc": "Aus dem Finanzbuchhaltungssystem und dem Goldgeschäfts-ERP, die ich in C# und SQL Server gebaut habe: jede Transaktion ist eine ausgeglichene doppelte Buchung, Geld sind exakte ganzzahlige Nebeneinheiten, nie Floats. Unten eine Rechnung buchen.",
       "note": "// Die Invariante Soll = Haben lebt in Datenbank und Code — ein Bug kann die Bücher nicht still aus dem Gleichgewicht bringen."
@@ -348,15 +344,6 @@
       "step4": "POST /token mit code + code_verifier → Access-, Refresh-, ID-Token",
       "step5": "✓ Refresh-Token in der Keychain, Access-Token im Speicher"
     },
-    "rails": {
-      "runButton": "GET /api/v1/tickets",
-      "placeholder": "Anfrage senden, um den Rails-Request-Zyklus zu verfolgen →",
-      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
-      "step2": "before_action: authenticate! prüft das Bearer-Token",
-      "step3": "Strong Params: page, per_page, status gefiltert und validiert",
-      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 Abfragen, kein N+1",
-      "step5": "✓ 200 OK — Serializer liefert nur die Felder, die der Screen rendert"
-    },
     "accounting": {
       "runButton": "Rechnung #1042 buchen",
       "placeholder": "Rechnung buchen, um den Buchungssatz ausgleichen zu sehen →",
@@ -446,7 +433,6 @@
   },
   "work": {
     "heading": "Veröffentlichte Apps",
-    "subheading": "7 von 10+ veröffentlichten Apps — die sehenswertesten.",
     "projects": {
       "planradar": "SaaS für Bau- und Immobilienwesen. RN-Modul eingebettet in native iOS/Android-Host-Apps, als versioniertes Binary paketiert.",
       "chefRulerClient": "Bestellplattform, die Nutzer mit hausgemachten Mahlzeiten lokaler Köche verbindet.",
@@ -487,7 +473,6 @@
       "bff": "Mobile BFF",
       "architecture": "Mobile-Architektur",
       "auth": "OAuth2 & OIDC",
-      "rails": "Ruby on Rails",
       "accounting": "Buchhaltungsdenken",
       "whitelabel": "Multi-Brand-Apps"
     }
@@ -621,10 +606,6 @@
       {
         "title": "Multi-Device-Integration",
         "desc": "Erfahrung in der Erweiterung von React-Native-Apps auf Smart TV und Wearables mittels Plattform-Forks (react-native-tvos), Fokus-Steuerung und Native-Bridge-/Companion-App-Architektur für watchOS & Wear OS."
-      },
-      {
-        "title": "Zusätzlich",
-        "desc": "Vertraut mit React.js- und Next.js-Grundlagen (Komponentenarchitektur, Server-Side Rendering, Hooks, State Management) durch React-Native-Hintergrund — offen für Web-Rollen. Diese Portfolio-Seite selbst ist mit React gebaut."
       }
     ]
   },

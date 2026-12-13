@@ -115,10 +115,6 @@
       "desc": "Autentiseringen på Index Group använde OAuth2 och OIDC med säker tokenhantering. Authorization Code med PKCE är flödet mobilappar bör använda: ingen client secret i appen, och en stulen kod är värdelös utan verifier. Kör flödet nedan.",
       "note": "// Refresh-token går bara till Keychain/Keystore — access-token stannar i minnet."
     },
-    "rails": {
-      "desc": "Ruby on Rails är en del av min backend-verktygslåda vid sidan av Node.js — ingen levererad produktions-Rails-app än, så så här skulle jag bygga en mobilvänd endpoint: konventioner för routing och params, ActiveRecord-frågor utan N+1 och en serializer formad för skärmen.",
-      "note": "// includes(:assignee) gör 1 + N frågor till 2 — skillnaden mellan en snabb och en långsam listskärm."
-    },
     "accounting": {
       "desc": "Från det finansiella bokföringssystemet och guldbutikens ERP jag byggde i C# och SQL Server: varje transaktion är en balanserad dubbel bokföring och pengar är exakta heltal i minsta enhet, aldrig floats. Bokför en faktura nedan.",
       "note": "// Invarianten debet = kredit lever i databasen och koden — en bugg kan inte tyst rubba balansen i böckerna."
@@ -348,15 +344,6 @@
       "step4": "POST /token med code + code_verifier → access, refresh, id_token",
       "step5": "✓ Refresh-token lagrad i Keychain, access-token hålls i minnet"
     },
-    "rails": {
-      "runButton": "GET /api/v1/tickets",
-      "placeholder": "Skicka förfrågan för att spåra Rails förfrågningscykel →",
-      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
-      "step2": "before_action: authenticate! verifierar bearer-token",
-      "step3": "Strong params: page, per_page, status filtreras och valideras",
-      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 frågor, ingen N+1",
-      "step5": "✓ 200 OK — serializern returnerar bara de fält skärmen renderar"
-    },
     "accounting": {
       "runButton": "Bokför faktura #1042",
       "placeholder": "Bokför fakturan för att se verifikatet balansera →",
@@ -446,7 +433,6 @@
   },
   "work": {
     "heading": "Levererade appar",
-    "subheading": "7 av 10+ levererade — de mest sevärda.",
     "projects": {
       "planradar": "SaaS för bygg- och fastighetsbranschen. RN-modul inbäddad i native iOS/Android-värdappar, paketerad som en versionerad binär.",
       "chefRulerClient": "Beställningsplattform som kopplar samman användare med hemlagad mat från lokala kockar.",
@@ -487,7 +473,6 @@
       "bff": "Mobile BFF",
       "architecture": "Mobilarkitektur",
       "auth": "OAuth2 & OIDC",
-      "rails": "Ruby on Rails",
       "accounting": "Bokföringstänkande",
       "whitelabel": "Multi-brand-appar"
     }
@@ -621,10 +606,6 @@
       {
         "title": "Multi-enhetsintegration",
         "desc": "Bekväm med att utöka React Native-applikationer till Smart-TV och wearables med hjälp av plattformsforkar (react-native-tvos), fokuskontroller, och Native Bridge-/Companion-App-arkitektur för watchOS & Wear OS."
-      },
-      {
-        "title": "Övrigt",
-        "desc": "Bekant med grunderna i React.js och Next.js (komponentarkitektur, server-side rendering, hooks, tillståndshantering) genom en React Native-bakgrund — öppen för webbroller. Den här portfolion är själv byggd med React."
       }
     ]
   },

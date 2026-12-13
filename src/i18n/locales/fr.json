@@ -115,10 +115,6 @@
       "desc": "L'authentification chez Index Group utilisait OAuth2 et OIDC avec une gestion sécurisée des jetons. Authorization Code avec PKCE est le flux que les apps mobiles doivent utiliser : pas de client secret dans l'app, et un code volé est inutile sans le verifier. Lancez le flux ci-dessous.",
       "note": "// Le refresh token va uniquement dans le Keychain/Keystore — l'access token reste en mémoire."
     },
-    "rails": {
-      "desc": "Ruby on Rails fait partie de ma boîte à outils backend aux côtés de Node.js — pas encore d'app Rails en production livrée, voici donc comment je construirais un endpoint mobile : conventions de routage et de params, requêtes ActiveRecord sans N+1 et serializer façonné pour l'écran.",
-      "note": "// includes(:assignee) transforme 1 + N requêtes en 2 — la différence entre un écran de liste rapide et un lent."
-    },
     "accounting": {
       "desc": "Issu du système de comptabilité financière et de l'ERP de bijouterie d'or que j'ai construits en C# et SQL Server : chaque transaction est une écriture en partie double équilibrée et l'argent est en unités mineures entières exactes, jamais en flottants. Passez une facture ci-dessous.",
       "note": "// L'invariant débits = crédits vit dans la base et dans le code — un bug ne peut pas déséquilibrer silencieusement les livres."
@@ -348,15 +344,6 @@
       "step4": "POST /token avec code + code_verifier → access, refresh, id_token",
       "step5": "✓ Refresh token stocké dans le Keychain, access token gardé en mémoire"
     },
-    "rails": {
-      "runButton": "GET /api/v1/tickets",
-      "placeholder": "Envoyez la requête pour tracer le cycle de requête Rails →",
-      "step1": "Routeur : GET /api/v1/tickets → Api::V1::TicketsController#index",
-      "step2": "before_action : authenticate! vérifie le bearer token",
-      "step3": "Strong params : page, per_page, status filtrés et validés",
-      "step4": "ActiveRecord : Ticket.includes(:assignee).page(1) — 2 requêtes, pas de N+1",
-      "step5": "✓ 200 OK — le serializer ne renvoie que les champs que l'écran affiche"
-    },
     "accounting": {
       "runButton": "Comptabiliser la facture #1042",
       "placeholder": "Comptabilisez la facture pour voir l'écriture s'équilibrer →",
@@ -446,7 +433,6 @@
   },
   "work": {
     "heading": "Applications publiées",
-    "subheading": "7 sur 10+ publiées — les plus représentatives.",
     "projects": {
       "planradar": "SaaS pour le BTP et l'immobilier. Module RN embarqué dans des applications hôtes iOS/Android natives, packagé en binaire versionné.",
       "chefRulerClient": "Plateforme de commande reliant les utilisateurs à des repas faits maison par des chefs locaux.",
@@ -487,7 +473,6 @@
       "bff": "Mobile BFF",
       "architecture": "Architecture mobile",
       "auth": "OAuth2 & OIDC",
-      "rails": "Ruby on Rails",
       "accounting": "Mentalité comptable",
       "whitelabel": "Apps multi-marques"
     }
@@ -621,10 +606,6 @@
       {
         "title": "Intégration multi-appareils",
         "desc": "À l'aise pour étendre des applications React Native aux Smart TV et Wearables via des forks de plateforme (react-native-tvos), la gestion du focus, et l'architecture pont natif / application compagnon pour watchOS & Wear OS."
-      },
-      {
-        "title": "Complémentaire",
-        "desc": "Familier avec les fondamentaux de React.js et Next.js (architecture de composants, rendu côté serveur, hooks, gestion d'état) grâce à mon expérience React Native — ouvert aux rôles web. Ce portfolio lui-même est construit avec React."
       }
     ]
   },

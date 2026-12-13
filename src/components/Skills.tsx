@@ -6,14 +6,14 @@ import { useReveal } from '../hooks/useReveal';
 const PILLS: string[][] = [
   ['Mobile App Architecture', 'Module Boundaries', 'Native Bridge Contracts', 'State & Data Architecture', 'Offline-First Design', 'Multi-Brand / White-Label Apps', 'OAuth2 / OIDC', 'Backend-for-Frontend (BFF)', 'Performance', 'Security & Observability (Sentry)', 'Release Pipelines'],
   ['React Native CLI', 'Expo', 'TypeScript', 'JavaScript ES6+', 'Bare Workflow'],
-  ['React', 'Next.js', 'TypeScript', 'HTML', 'CSS', 'Responsive Layouts', 'Component-Based Architecture', 'Reusable Components', 'Hooks'],
+  ['React', 'Next.js', 'TypeScript', 'Vite', 'HTML', 'CSS', 'Responsive Layouts', 'Code Splitting', 'SEO', 'i18n / RTL', 'Vercel', 'Reusable Components', 'Hooks'],
   ['Fabric', 'TurboModules', 'JSI', 'Hermes', 'Codegen', 'Swift/Kotlin Bridging', 'Expo Modules API'],
   ['LLM Chat/Assistant Integration', 'WebSocket Streaming', 'Native Bridge'],
   ['XCFramework', 'Android AAR', 'Versioned Binary Distribution'],
   ['React Navigation', 'WIX React Native Navigation', 'Reanimated v2/v3', 'FlashList', 'Accessibility (a11y)', 'Community UI Libs'],
   ['Redux Toolkit', 'Redux Persist', 'Zustand', 'Context API'],
   ['REST APIs', 'JSON:API', 'GraphQL', 'Mobile BFF', 'React Query', 'Axios', 'WebSockets'],
-  ['Ruby on Rails', 'Node.js', 'SQL', 'SQL Server', 'C#', 'RestSharp', 'Twilio API', 'REST API Integration'],
+  ['Ruby on Rails', 'Node.js', 'SQL', 'SQL Server', 'Database Design', 'C#', 'RestSharp', 'Twilio API', 'REST API Integration'],
   ['MMKV', 'AsyncStorage', 'Offline-First', 'Keychain/Keystore', 'AES-GCM Encryption', 'react-native-quick-crypto', 'Certificate Pinning', 'Biometric Auth'],
   ['Jest', 'RN Testing Library', 'Maestro', 'Detox', 'React Native DevTools', 'Profiling', 'Memoization'],
   ['GitLab CI/CD', 'GitHub Actions', 'EAS Build', 'Fastlane', 'Yarn Workspaces', 'TestFlight', 'Play Console'],
@@ -25,7 +25,6 @@ const PILLS: string[][] = [
   ['Double-Entry Accounting', 'Financial ERP', 'Point of Sale', 'Inventory Control', 'Warehouse Management', 'Multi-Branch Systems', 'Database Design (SQL Server)'],
   ['C#', 'WinForms', 'DevExpress', 'RestSharp', 'Twilio API'],
   ['react-native-tvos', 'tvOS', 'Android TV', 'Focus Management', 'Spatial Navigation', 'watchOS', 'Wear OS', 'Native Bridge', 'Companion Apps'],
-  ['React.js', 'Next.js (fundamentals)', 'SSR', 'Web'],
 ];
 
 type SkillGroupText = { title: string; desc?: string };

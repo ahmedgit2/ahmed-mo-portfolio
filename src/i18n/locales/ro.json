@@ -115,10 +115,6 @@
       "desc": "Autentificarea la Index Group folosea OAuth2 și OIDC cu gestionare sigură a token-urilor. Authorization Code cu PKCE este fluxul pe care ar trebui să-l folosească aplicațiile mobile: fără client secret în aplicație, iar un cod furat e inutil fără verifier. Rulează fluxul mai jos.",
       "note": "// Refresh token-ul merge doar în Keychain/Keystore — access token-ul rămâne în memorie."
     },
-    "rails": {
-      "desc": "Ruby on Rails face parte din trusa mea backend alături de Node.js — încă fără o aplicație Rails de producție livrată, deci așa aș construi un endpoint mobil: convenții de routing și params, interogări ActiveRecord fără N+1 și un serializer modelat pe ecran.",
-      "note": "// includes(:assignee) transformă 1 + N interogări în 2 — diferența dintre un ecran de listă rapid și unul lent."
-    },
     "accounting": {
       "desc": "Din sistemul de contabilitate financiară și ERP-ul magazinului de aur construite de mine în C# și SQL Server: fiecare tranzacție este o înregistrare în partidă dublă echilibrată, iar banii sunt unități minore întregi exacte, niciodată float. Înregistrează o factură mai jos.",
       "note": "// Invariantul debit = credit trăiește în baza de date și în cod — un bug nu poate dezechilibra tăcut registrele."
@@ -348,15 +344,6 @@
       "step4": "POST /token cu code + code_verifier → access, refresh, id_token",
       "step5": "✓ Refresh token stocat în Keychain, access token păstrat în memorie"
     },
-    "rails": {
-      "runButton": "GET /api/v1/tickets",
-      "placeholder": "Trimite cererea pentru a urmări ciclul cererii Rails →",
-      "step1": "Router: GET /api/v1/tickets → Api::V1::TicketsController#index",
-      "step2": "before_action: authenticate! verifică bearer token-ul",
-      "step3": "Strong params: page, per_page, status filtrate și validate",
-      "step4": "ActiveRecord: Ticket.includes(:assignee).page(1) — 2 interogări, fără N+1",
-      "step5": "✓ 200 OK — serializer-ul returnează doar câmpurile pe care le randează ecranul"
-    },
     "accounting": {
       "runButton": "Înregistrează factura #1042",
       "placeholder": "Înregistrează factura pentru a vedea echilibrul notei contabile →",
@@ -446,7 +433,6 @@
   },
   "work": {
     "heading": "Aplicații lansate",
-    "subheading": "7 din peste 10 lansate — cele mai relevante de arătat.",
     "projects": {
       "planradar": "SaaS pentru construcții și imobiliare. Modul RN încorporat în aplicații host native iOS/Android, împachetat ca binar versionat.",
       "chefRulerClient": "Platformă de comenzi care conectează utilizatorii cu mâncare gătită în casă de la bucătari locali.",
@@ -487,7 +473,6 @@
       "bff": "Mobile BFF",
       "architecture": "Arhitectură mobilă",
       "auth": "OAuth2 și OIDC",
-      "rails": "Ruby on Rails",
       "accounting": "Mentalitate contabilă",
       "whitelabel": "Aplicații multi-brand"
     }
@@ -621,10 +606,6 @@
       {
         "title": "Integrare multi-dispozitiv",
         "desc": "Confortabil în extinderea aplicațiilor React Native către Smart TV și Wearables folosind fork-uri de platformă (react-native-tvos), controale de focus, și arhitectură bridge nativ / aplicație companion pentru watchOS și Wear OS."
-      },
-      {
-        "title": "Suplimentar",
-        "desc": "Familiarizat cu elementele fundamentale React.js și Next.js (arhitectură de componente, server-side rendering, hooks, gestionarea stării) datorită experienței în React Native — deschis către roluri web. Acest portofoliu este construit chiar cu React."
       }
     ]
   },

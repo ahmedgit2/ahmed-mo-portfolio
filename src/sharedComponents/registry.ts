@@ -31,6 +31,7 @@ export const DEMO_IDS = [
   'rails',
   'accounting',
   'whitelabel',
+  'webperf',
   'reactweb',
   'tv',
   'wearables',
@@ -40,8 +41,8 @@ export type DemoId = (typeof DEMO_IDS)[number];
 
 // Sidebar grouping. 28 demos in one flat list is hard to scan — grouping by
 // what a hiring manager is checking for (mobile craft, data layer,
-// architecture & security, backend/web, delivery) lets them jump to theirs.
-export const TRACKS = ['mobile', 'data', 'architecture', 'backend', 'delivery'] as const;
+// web, backend & databases, architecture & security, delivery) lets them jump to theirs.
+export const TRACKS = ['mobile', 'web', 'backend', 'data', 'architecture', 'delivery'] as const;
 export type Track = (typeof TRACKS)[number];
 
 export const DEMO_TRACK: Record<DemoId, Track> = {
@@ -68,7 +69,8 @@ export const DEMO_TRACK: Record<DemoId, Track> = {
   nodeapi: 'backend',
   rails: 'backend',
   accounting: 'backend',
-  reactweb: 'backend',
+  webperf: 'web',
+  reactweb: 'web',
   cicd: 'delivery',
   release: 'delivery',
   testing: 'delivery',

@@ -205,13 +205,14 @@ export default function CaseStudy() {
           </div>
         )}
 
-        {apps.some((a) => a.playStore || a.appStore) && (
+        {apps.some((a) => a.playStore || a.appStore || a.site) && (
           <div className="case-block case-stores">
             <h2>{t('caseStudy.getIt')}</h2>
             {apps.map((a) => (
               <div className="case-store-row" key={a.title}>
                 {apps.length > 1 && <span className="case-store-name">{a.title}</span>}
                 <div className="card-links">
+                  {a.site && <a href={a.site} target="_blank" rel="noopener">{new URL(a.site).hostname} ↗</a>}
                   {a.playStore && <a href={a.playStore} target="_blank" rel="noopener">Google Play ↗</a>}
                   {a.appStore && <a href={a.appStore} target="_blank" rel="noopener">App Store ↗</a>}
                 </div>
