@@ -464,7 +464,7 @@
   },
   "work": {
     "heading": "Shipped Apps",
-    "subheading": "7 of 10+ shipped — the ones most worth showing. All live on the App Store and Google Play.",
+    "subheading": "7 of 10+ shipped — the ones most worth showing.",
     "projects": {
       "planradar": "Construction & real-estate SaaS. RN module embedded inside native iOS/Android host apps, packaged as a versioned binary.",
       "chefRulerClient": "Ordering platform connecting users with home-cooked meals from local chefs.",

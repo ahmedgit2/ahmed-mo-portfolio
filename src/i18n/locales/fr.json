@@ -446,7 +446,7 @@
   },
   "work": {
     "heading": "Applications publiées",
-    "subheading": "7 sur 10+ publiées — les plus représentatives. Toutes disponibles sur l'App Store et Google Play.",
+    "subheading": "7 sur 10+ publiées — les plus représentatives.",
     "projects": {
       "planradar": "SaaS pour le BTP et l'immobilier. Module RN embarqué dans des applications hôtes iOS/Android natives, packagé en binaire versionné.",
       "chefRulerClient": "Plateforme de commande reliant les utilisateurs à des repas faits maison par des chefs locaux.",

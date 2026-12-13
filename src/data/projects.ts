@@ -71,7 +71,6 @@ export const PROJECTS: Project[] = [
     alt: 'Sanabel app icon',
     title: 'Sanabel',
     descKey: 'sanabel',
-    playStore: 'https://play.google.com/store/apps/details?id=com.sanabel',
   },
   {
     title: 'Dahab',

@@ -446,7 +446,7 @@
   },
   "work": {
     "heading": "Veröffentlichte Apps",
-    "subheading": "7 von 10+ veröffentlichten Apps — die sehenswertesten. Alle live im App Store und bei Google Play.",
+    "subheading": "7 von 10+ veröffentlichten Apps — die sehenswertesten.",
     "projects": {
       "planradar": "SaaS für Bau- und Immobilienwesen. RN-Modul eingebettet in native iOS/Android-Host-Apps, als versioniertes Binary paketiert.",
       "chefRulerClient": "Bestellplattform, die Nutzer mit hausgemachten Mahlzeiten lokaler Köche verbindet.",

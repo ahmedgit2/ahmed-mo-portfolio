@@ -446,7 +446,7 @@
   },
   "work": {
     "heading": "Apps publicadas",
-    "subheading": "7 de más de 10 publicadas — las más destacadas. Todas activas en App Store y Google Play.",
+    "subheading": "7 de más de 10 publicadas — las más destacadas.",
     "projects": {
       "planradar": "SaaS de construcción y bienes raíces. Módulo RN embebido dentro de apps host nativas de iOS/Android, empaquetado como binario versionado.",
       "chefRulerClient": "Plataforma de pedidos que conecta a usuarios con comidas caseras de chefs locales.",

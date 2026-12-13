@@ -446,7 +446,7 @@
   },
   "work": {
     "heading": "Levererade appar",
-    "subheading": "7 av 10+ levererade — de mest sevärda. Alla live på App Store och Google Play.",
+    "subheading": "7 av 10+ levererade — de mest sevärda.",
     "projects": {
       "planradar": "SaaS för bygg- och fastighetsbranschen. RN-modul inbäddad i native iOS/Android-värdappar, paketerad som en versionerad binär.",
       "chefRulerClient": "Beställningsplattform som kopplar samman användare med hemlagad mat från lokala kockar.",

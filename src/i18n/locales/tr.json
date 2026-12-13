@@ -446,7 +446,7 @@
   },
   "work": {
     "heading": "Yayınlanan Uygulamalar",
-    "subheading": "10'dan fazla yayınlanan uygulamadan gösterilmeye en değer 7'si. Hepsi App Store ve Google Play'de yayında.",
+    "subheading": "10'dan fazla yayınlanan uygulamadan gösterilmeye en değer 7'si.",
     "projects": {
       "planradar": "İnşaat ve gayrimenkul SaaS'ı. Native iOS/Android host uygulamaları içine gömülü, sürümlenmiş binary olarak paketlenmiş RN modülü.",
       "chefRulerClient": "Kullanıcıları yerel şeflerin ev yemekleriyle buluşturan sipariş platformu.",
