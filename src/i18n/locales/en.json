@@ -528,7 +528,6 @@
       "mobile": "iOS & Android",
       "desktop": "Desktop"
     },
-    "thumbAlt": "{{name}} — web app screenshot",
     "roleWeb": "My part: the mobile app. On the web side: UI and bug fixes, working with the web team in React/Next.js.",
     "roles": {
       "sanabel": "My part: the mobile app — improved its UI and added animations. On the web side: UI and bug fixes, working with the web team in React/Next.js.",
@@ -915,6 +914,17 @@
           "Completed"
         ],
         "branch": "A chef can reject a pending order; orders can also end cancelled."
+      },
+      "role": {
+        "title": "My role and impact",
+        "items": [
+          "Built and maintained screens across both apps — chef and dish browsing, cart and checkout, live order tracking for customers; menu management, incoming orders and sales stats for chefs.",
+          "Order updates in real time: push notifications for every status change, with deep links that open straight on the right order.",
+          "In-app chat between customers and chefs, wired into the order flow.",
+          "Smooth, image-heavy menus: optimized lists, memoized rows and image caching, so browsing dishes stays fast on mid-range phones.",
+          "Animations with Reanimated for the cart, order-status changes and screen transitions.",
+          "Ongoing fixes and releases: bug fixes in every sprint, store releases, and urgent JavaScript fixes shipped over the air with CodePush."
+        ]
       }
     },
     "geet": {
@@ -967,6 +977,17 @@
           "Picked up",
           "Delivered",
           "Courier rated"
+        ]
+      },
+      "role": {
+        "title": "My role and impact",
+        "items": [
+          "Moved an old codebase to modern code: upgraded the React Native version, replaced deprecated libraries, and rewrote outdated patterns as function components and hooks.",
+          "Fixed the crashes and regressions the upgrade surfaced, and kept both apps building and shipping on current iOS and Android versions.",
+          "Built and improved the delivery flow screens: requesting a delivery, comparing courier offers, accepting one and tracking it live.",
+          "On the courier side: offers list, pickup and drop-off steps, and handing off to the phone's maps app for navigation.",
+          "Push notifications for new offers and status changes, plus deep links and Universal Links that land on the right screen.",
+          "Faster, lighter screens: fewer re-renders, cached server data with React Query, and smoother lists on lower-end Android phones."
         ]
       }
     },
@@ -1028,6 +1049,17 @@
           "Customer balance",
           "Receipt or payment",
           "Account statement"
+        ]
+      },
+      "role": {
+        "title": "My role and impact",
+        "items": [
+          "Built the owner's mobile app screens: the dashboard, sales invoices with barcode lookup, customer balances, receipts and payments, and full account statements.",
+          "Money shown exactly, in more than one currency, matching what the web system records.",
+          "Fast screens on large data: paginated invoice and ledger lists and cached queries, so the app opens on the last data it had while fresh numbers load — and stays usable on a weak connection.",
+          "A clean, Arabic-first RTL interface with smooth transitions between the main sections.",
+          "Bug fixes and releases for the owner app on both stores.",
+          "On the web system: UI and bug fixes, working with the web team in React/Next.js."
         ]
       }
     },
@@ -1099,6 +1131,153 @@
           "outcome": "Totals match to the last unit wherever they appear."
         }
       ]
+    },
+    "sanabel": {
+      "title": "A charity platform: a web portal for charities, an app for donors",
+      "summary": "Sanabel makes unfinished charity and development projects visible so anyone can contribute. Charities register the projects they run through the web portal; people find them in the mobile app by category or city, with the project's details and the charity behind it.",
+      "meta": [
+        {
+          "label": "Built at",
+          "value": "Index Group"
+        },
+        {
+          "label": "Platforms",
+          "value": "Web · Mobile"
+        },
+        {
+          "label": "My part",
+          "value": "The mobile app: improved its UI and added animations. On the web portal: UI and bug fixes, working with the web team in React/Next.js."
+        }
+      ],
+      "lifecycle": {
+        "title": "How a project reaches donors",
+        "states": [
+          "Charity registers a project (web)",
+          "Listed while it's still unfinished",
+          "Found by category or city (app)",
+          "Project and charity details",
+          "Contribution"
+        ]
+      },
+      "flows": [
+        {
+          "title": "The web portal",
+          "steps": [
+            "Home page with featured projects",
+            "Search and filter projects",
+            "Project page: details, video, funding progress and bank accounts for donations",
+            "Charity profile: about, permit and contact details, and its projects",
+            "Reminder requests: who asked to be reminded about which project"
+          ]
+        },
+        {
+          "title": "The mobile app",
+          "steps": [
+            "Browse charity projects",
+            "Search by category or city",
+            "See the project's details and the charity responsible for it"
+          ]
+        }
+      ],
+      "role": {
+        "title": "My role and impact",
+        "items": [
+          "Reworked the mobile UI across the main screens — project lists, filters and project details — for a cleaner, more consistent design.",
+          "Added animations with Reanimated: list entrances, funding-progress bars and screen transitions.",
+          "Search and filtering by category or city that stays responsive as the project list grows.",
+          "Notifications behind project reminders, so people come back to the projects they asked about.",
+          "Arabic-first RTL layout and bug fixes across the app.",
+          "On the web portal: UI and bug fixes, working with the web team in React/Next.js."
+        ]
+      }
+    },
+    "home-service": {
+      "title": "Booking home services from technicians you can rate",
+      "summary": "Home Service sits between customers and technicians: cleaning, gardening, plumbing, electrical work, appliance repair and more, in one app. Customers compare providers by their ratings and reviews, book a time, pay, and follow the job in real time — and technicians get more work.",
+      "meta": [
+        {
+          "label": "Built at",
+          "value": "Index Group"
+        },
+        {
+          "label": "Platform",
+          "value": "Mobile app"
+        },
+        {
+          "label": "My part",
+          "value": "Built the mobile app from scratch, including the UI and its animations."
+        }
+      ],
+      "lifecycle": {
+        "title": "A booking, start to finish",
+        "states": [
+          "Pick a service",
+          "Compare providers by ratings and reviews",
+          "Book a time",
+          "Pay",
+          "Track the job in real time"
+        ]
+      },
+      "flows": [
+        {
+          "title": "What the app covers",
+          "steps": [
+            "Cleaning, gardening, plumbing, electrical and appliance repair",
+            "Provider list with ratings and reviews",
+            "Scheduling, payment and live job tracking",
+            "More job opportunities for technicians"
+          ]
+        }
+      ],
+      "role": {
+        "title": "My role and impact",
+        "items": [
+          "Built the app from scratch: project structure, navigation, state management and the API layer.",
+          "The full booking journey: services, providers with ratings and reviews, scheduling, payment and live job tracking.",
+          "Push notifications for every booking update, with deep links into the right booking.",
+          "Real-time job tracking that updates the screen as the technician moves through the job.",
+          "A polished UI with animations for transitions, booking steps and status changes.",
+          "Fast lists and cached data, so the provider list and my bookings open quickly and stay usable on a weak connection."
+        ]
+      }
+    },
+    "share": {
+      "title": "Sharing unused things — to sell, rent or swap",
+      "summary": "Share lets people post the things they can share with others and say how: sell, rent or swap, with their own terms. Unused items get a second life, and others get them for less than new.",
+      "meta": [
+        {
+          "label": "Built at",
+          "value": "Index Group"
+        },
+        {
+          "label": "Platform",
+          "value": "Mobile app"
+        },
+        {
+          "label": "My part",
+          "value": "Built the mobile app from scratch, including the UI and its animations."
+        }
+      ],
+      "lifecycle": {
+        "title": "From an unused item to someone who needs it",
+        "states": [
+          "Post an item",
+          "Choose: sell, rent or swap",
+          "Set the terms",
+          "Someone else gets it for less than new"
+        ]
+      },
+      "role": {
+        "title": "My role and impact",
+        "items": [
+          "Built the app from scratch: project structure, navigation, state management and the API layer.",
+          "The posting flow: photos, choosing sell, rent or swap, and setting the terms.",
+          "Browsing and search over items, with image-heavy grids kept smooth through caching and optimized lists.",
+          "Push notifications for activity on your items.",
+          "A polished, Arabic-first RTL interface with animations for transitions and interactions.",
+          "Bug fixes and releases as the app grew."
+        ]
+      }
     }
   }
 }

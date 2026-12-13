@@ -33,8 +33,7 @@ export default function Work() {
         </div>
         <div className="projects">
           {shown.map((p) => (
-            <div className="card" key={p.title}>
-              {p.thumb && <img className="card-thumb" src={p.thumb} alt={t('work.thumbAlt', { name: p.title })} loading="lazy" />}
+            <div className={'card' + (p.caseStudy ? ' card-linked' : '')} key={p.title}>
               <div className="card-head">
                 {p.icon ? (
                   <img className="card-icon" src={p.icon} alt={p.alt} loading="lazy" />

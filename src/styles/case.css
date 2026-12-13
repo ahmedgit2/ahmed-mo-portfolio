@@ -93,3 +93,9 @@
   [dir="rtl"] .lifecycle-step:not(:last-child)::after { content: '↓'; }
   .lifecycle-label { max-width: none; flex: 1; }
 }
+/* My role & impact: one card per contribution, two columns on wide screens */
+.case-role ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.case-role li {
+  font-size: 14px; line-height: 1.6; background: var(--panel); border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--copper); border-radius: 4px; padding: 12px 14px;
+}

@@ -10,6 +10,7 @@ type Stat = { value: string; label: string };
 type Flow = { title: string; steps: string[] };
 type Part = { title: string; problem: string; decision: string; outcome: string };
 type Lifecycle = { title: string; states: string[]; branch?: string };
+type Role = { title: string; items: string[] };
 
 // Per-slug wiring that must stay identical in every locale, so it lives in
 // code; the words live in caseStudy.<slug> in the translation files.
@@ -27,13 +28,20 @@ const WIRING: Record<string, Wiring> = {
     related: ['push', 'deeplink', 'whitelabel', 'ota'],
     indexShared: true,
   },
-  geet: { shots: ['geet-client', 'geet-provider'], related: ['ulink', 'deeplink', 'push'] },
+  geet: { shots: ['geet-client', 'geet-provider'], related: ['ulink', 'deeplink', 'push'], indexShared: true },
   flow: {
     shots: ['flow-dashboard', 'flow-ledger'],
     related: ['accounting', 'storage', 'i18n'],
     indexShared: true,
   },
   dahab: { sectionDemos: [null, null, 'accounting', 'accounting'] },
+  sanabel: {
+    shots: ['sanabel-web-home', 'sanabel-web-projects', 'sanabel-web-project', 'sanabel-web-charity', 'sanabel-web-reminders'],
+    related: ['reactweb', 'anim'],
+    indexShared: true,
+  },
+  'home-service': { related: ['anim', 'push', 'deeplink'], indexShared: true },
+  share: { related: ['anim', 'list'], indexShared: true },
 };
 
 /**
@@ -60,6 +68,7 @@ export default function CaseStudy() {
   const lifecycle = i18n.exists(`${base}.lifecycle`)
     ? (t(`${base}.lifecycle`, { returnObjects: true }) as Lifecycle)
     : null;
+  const role = i18n.exists(`${base}.role`) ? (t(`${base}.role`, { returnObjects: true }) as Role) : null;
   const shots = (wiring.shots ?? []).map((b) => SHOTS.find((s) => s.base === b)!).filter(Boolean);
   const shared = wiring.indexShared
     ? (t('caseStudy.indexShared', { returnObjects: true }) as { title: string; note: string; items: string[] })
@@ -100,6 +109,17 @@ export default function CaseStudy() {
                 <span className="stat-label">{n.label}</span>
               </div>
             ))}
+          </div>
+        )}
+
+        {role && (
+          <div className="case-block case-role">
+            <h2>{role.title}</h2>
+            <ul>
+              {role.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         )}
 

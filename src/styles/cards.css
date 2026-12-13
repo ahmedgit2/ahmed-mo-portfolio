@@ -22,9 +22,11 @@
   color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px;
 }
 .card-platform.web { color: var(--copper); border-color: var(--copper); }
-.card-thumb {
-  display: block; width: calc(100% + 44px); max-width: none; margin: -22px -22px 16px; height: 150px; border-radius: 4px 4px 0 0;
-  object-fit: cover; object-position: center 30%; border-bottom: 1px solid var(--line);
-}
 .card-role { font-size: 12.5px; color: var(--muted); border-inline-start: 2px solid var(--copper); padding-inline-start: 10px; margin: -4px 0 14px; line-height: 1.5; }
 .card-links:empty { display: none; }
+/* The whole card opens its case study: the "Case study" link stretches over
+   the card, and the store/site links sit above it so they stay clickable. */
+.card-linked { position: relative; cursor: pointer; }
+.card-linked:hover { border-color: var(--copper); }
+.card-linked .card-case::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.card-linked .card-links a:not(.card-case) { position: relative; z-index: 1; }

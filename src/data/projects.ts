@@ -14,8 +14,6 @@ export type Project = {
   platforms: Platform[];
   /** work.roles.<roleKey>: what I did on this project, when the card should say it. */
   roleKey?: string;
-  /** Screenshot shown at the top of the card (path under /public). */
-  thumb?: string;
   /** Live website of the product. */
   site?: string;
   playStore?: string;
@@ -90,19 +88,21 @@ export const PROJECTS: Project[] = [
     alt: 'Sanabel app icon',
     title: 'Sanabel',
     descKey: 'sanabel',
+    caseStudy: 'sanabel',
     roleKey: 'sanabel',
-    thumb: '/images/gallery/sanabel-web-home.webp',
     platforms: ['web', 'mobile'],
   },
   {
     title: 'Home Service',
     descKey: 'homeService',
+    caseStudy: 'home-service',
     roleKey: 'scratch',
     platforms: ['mobile'],
   },
   {
     title: 'Share',
     descKey: 'share',
+    caseStudy: 'share',
     roleKey: 'scratch',
     platforms: ['mobile'],
   },
