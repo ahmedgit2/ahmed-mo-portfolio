@@ -9,6 +9,7 @@ type Meta = { label: string; value: string };
 type Stat = { value: string; label: string };
 type Flow = { title: string; steps: string[] };
 type Part = { title: string; problem: string; decision: string; outcome: string };
+type Lifecycle = { title: string; states: string[]; branch?: string };
 
 // Per-slug wiring that must stay identical in every locale, so it lives in
 // code; the words live in caseStudy.<slug> in the translation files.
@@ -32,7 +33,7 @@ const WIRING: Record<string, Wiring> = {
     related: ['accounting', 'storage', 'i18n'],
     indexShared: true,
   },
-  dahab: { sectionDemos: ['accounting', 'accounting'] },
+  dahab: { sectionDemos: [null, null, 'accounting', 'accounting'] },
 };
 
 /**
@@ -56,6 +57,9 @@ export default function CaseStudy() {
   const numbers = list<Stat>('numbers');
   const flows = list<Flow>('flows');
   const parts = list<Part>('sections');
+  const lifecycle = i18n.exists(`${base}.lifecycle`)
+    ? (t(`${base}.lifecycle`, { returnObjects: true }) as Lifecycle)
+    : null;
   const shots = (wiring.shots ?? []).map((b) => SHOTS.find((s) => s.base === b)!).filter(Boolean);
   const shared = wiring.indexShared
     ? (t('caseStudy.indexShared', { returnObjects: true }) as { title: string; note: string; items: string[] })
@@ -96,6 +100,22 @@ export default function CaseStudy() {
                 <span className="stat-label">{n.label}</span>
               </div>
             ))}
+          </div>
+        )}
+
+        {lifecycle && (
+          <div className="case-block">
+            <h2>{lifecycle.title}</h2>
+            {/* States/layers as a flow diagram: a row of steps on desktop, a vertical rail on phones */}
+            <ol className="lifecycle">
+              {lifecycle.states.map((state, i) => (
+                <li key={state} className="lifecycle-step">
+                  <span className="lifecycle-no">{i + 1}</span>
+                  <span className="lifecycle-label">{state}</span>
+                </li>
+              ))}
+            </ol>
+            {lifecycle.branch && <p className="case-note lifecycle-branch">↳ {lifecycle.branch}</p>}
           </div>
         )}
 

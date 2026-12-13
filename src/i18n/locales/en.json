@@ -475,7 +475,7 @@
       "geetProvider": "Provider-side app for managing delivery offers, routing, and order handoff.",
       "flow": "Inventory management app built to improve day-to-day operational efficiency.",
       "sanabel": "Connects users with community charitable initiatives in need of support.",
-      "dahab": "Optimization of the financial ERP of a multi-branch gold shop in Saudi Arabia — C#, DevExpress, WinForms and Microsoft SQL Server."
+      "dahab": "Financial ERP for a multi-branch gold shop in Saudi Arabia: gold types and conversion, the day's gold price, multiple currencies, a full chart of accounts, accounting invoices and returns — C#, DevExpress, WinForms, SQL Server."
     },
     "caseStudy": "Case study"
   },
@@ -775,7 +775,17 @@
           "decision": "Stream staged responses (thinking → response) over WebSockets, inject ticket and document context, track AI-index status, gate by usage tier with an upgrade flow, and let answers trigger native-bridge actions.",
           "outcome": "An assistant that works with the user's project data and hands off to native navigation and filters."
         }
-      ]
+      ],
+      "lifecycle": {
+        "title": "Where React Native sits",
+        "states": [
+          "Native host app (Swift / Kotlin)",
+          "Native bridge contract",
+          "RN module as XCFramework + AAR",
+          "Domain contexts",
+          "MMKV · WebSockets · JSON:API"
+        ]
+      }
     },
     "screens": "Screens",
     "howItWorks": "How it works",
@@ -830,7 +840,17 @@
             "Follow sales over time and the delivered vs. cancelled split"
           ]
         }
-      ]
+      ],
+      "lifecycle": {
+        "title": "Order lifecycle",
+        "states": [
+          "Order placed",
+          "Pending",
+          "In progress",
+          "Completed"
+        ],
+        "branch": "A chef can reject a pending order; orders can also end cancelled."
+      }
     },
     "geet": {
       "title": "On-demand delivery where couriers compete with offers",
@@ -866,7 +886,20 @@
             "Chat with the customer inside the order; the accepted offer shows delivery cost, tax and total"
           ]
         }
-      ]
+      ],
+      "lifecycle": {
+        "title": "Order lifecycle",
+        "states": [
+          "Request posted",
+          "Courier offers",
+          "Offer accepted",
+          "Courier heading to pickup",
+          "Arrived at pickup",
+          "Picked up",
+          "Delivered",
+          "Courier rated"
+        ]
+      }
     },
     "flow": {
       "title": "Sales, stock and customer accounts in one app",
@@ -902,11 +935,21 @@
             "Receive or pay from the same screen, plus a full account statement per customer"
           ]
         }
-      ]
+      ],
+      "lifecycle": {
+        "title": "Where an invoice goes",
+        "states": [
+          "Sales invoice",
+          "Customer account entry",
+          "Customer balance",
+          "Receipt or payment",
+          "Account statement"
+        ]
+      }
     },
     "dahab": {
-      "title": "Optimizing a multi-branch gold shop's financial ERP",
-      "summary": "Dahab is the financial ERP of a multi-branch gold shop in Saudi Arabia — a C# WinForms desktop system on SQL Server. My work was optimizing it, using the accounting rules I apply to every financial system I build.",
+      "title": "A financial ERP built around gold",
+      "summary": "Dahab is the financial ERP of a multi-branch gold shop in Saudi Arabia — a C# WinForms desktop system on SQL Server. Gold isn't a normal product: it comes in different types, its price changes every day, it's traded in more than one currency, and every sale has to land in the books exactly. I worked on optimizing this system end to end.",
       "meta": [
         {
           "label": "Type",
@@ -921,16 +964,53 @@
           "value": "C# · DevExpress · WinForms · Microsoft SQL Server"
         }
       ],
+      "flows": [
+        {
+          "title": "What the system handles",
+          "steps": [
+            "Gold in different types, with conversion between them",
+            "The day's gold price, driving how sales and stock are valued",
+            "More than one currency",
+            "A full chart of accounts",
+            "Accounting invoices that post exactly into the books",
+            "Returns, flowing back into stock and the books"
+          ]
+        }
+      ],
+      "lifecycle": {
+        "title": "How a gold sale becomes an entry in the books",
+        "states": [
+          "Gold type & weight",
+          "Converted between gold types",
+          "Valued at the day's price",
+          "Currency",
+          "Accounting invoice",
+          "Balanced journal entry",
+          "Chart of accounts"
+        ]
+      },
       "sections": [
         {
+          "title": "Gold comes in types",
+          "problem": "The shop holds and sells gold of different types, so quantities and values can't be compared or added up directly.",
+          "decision": "Handle conversion between gold types inside the system, so stock, sales and invoices can be brought onto one basis.",
+          "outcome": "The shop can read stock and sales across gold types without converting by hand."
+        },
+        {
+          "title": "The price changes every day",
+          "problem": "Gold is valued at the market price of the day, so yesterday's numbers don't price today's sale.",
+          "decision": "Make the day's gold price an input to how sales and stock are valued, alongside the currency the deal is in.",
+          "outcome": "Invoices and stock value follow the market day by day, in the currency the business needs."
+        },
+        {
           "title": "Books that always balance",
-          "problem": "With several branches posting sales, purchases and payments, the books have to reconcile — every transaction must land in the ledgers consistently.",
-          "decision": "Record every transaction as a balanced double-entry journal: debits always equal credits.",
+          "problem": "With several branches posting sales, purchases and payments, the books have to reconcile — every transaction must land in the right accounts consistently.",
+          "decision": "Post every accounting invoice as a balanced double-entry journal against a full chart of accounts: debits always equal credits.",
           "outcome": "The ledgers reconcile by construction, entry by entry."
         },
         {
           "title": "Exact money",
-          "problem": "Floating-point money accumulates rounding errors across invoices, ledgers and reports.",
+          "problem": "Weights × prices × exchange rates produce fractions, and floating-point money accumulates rounding errors across invoices, ledgers and reports.",
           "decision": "Store and compute money as exact integer minor units — never floats.",
           "outcome": "Totals match to the last unit wherever they appear."
         }
